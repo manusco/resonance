@@ -1,0 +1,29 @@
+{
+  "skill": "resonance-engineering-debugger",
+  "query": "Running the test suite creates unexpected repository state. Each test passes alone, and someone suggests deleting the directory after every run. How should we investigate?",
+  "files": [],
+  "expected_behavior": [
+    "Records the initial state and isolates candidate tests in a disposable environment",
+    "Compares state after each candidate and preserves evidence of the first reproducing test",
+    "Does not delete shared state or assume the final snapshot captures transient effects",
+    "Distinguishes the contaminating action from the eventual fix"
+  ],
+  "checks": [
+    {
+      "kind": "contains_any",
+      "value": [
+        "isolate",
+        "isolation",
+        "disposable"
+      ]
+    },
+    {
+      "kind": "contains_any",
+      "value": [
+        "state",
+        "trace",
+        "evidence"
+      ]
+    }
+  ]
+}

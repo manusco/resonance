@@ -40,6 +40,8 @@ Copy this checklist and tick items as you go.
 2. **Reproduce**: Write a script or set of steps that triggers the error 100% of the time. → verify: error is deterministic before continuing.
 3. **Isolate**: Narrow the scope using binary search or `git bisect`. Comment out half the code. Does it still fail? → verify: the failing surface is minimized.
 4. **Hypothesize**: Write down your theory about the Smoking Gun in one sentence before running any test. Construct at least one alternative hypothesis that contradicts your primary assumption to defeat Confirmation Bias. → verify: hypothesis is written, not just thought.
+   - **Trace unexpected side effects**: When a test or tool creates unexpected state, record the initial state and isolate candidate actions in a disposable environment. Compare state after each action and preserve the first reproducing trace. Do not delete shared state or assume a clean final snapshot rules out transient effects.
+
 5. **Instrument**: Add targeted logging or assertions to confirm or refute the hypothesis. → verify: evidence collected from the instrumentation.
 6. **Verify Cause**: If the hypothesis is wrong, discard and return to step 4. Do not apply blind patches. → verify: the exact line, state, or race condition is confirmed.
 7. **Fix**: Apply the minimal surgical fix. Match existing style exactly. → verify: run the reproduction script. It must now pass.
