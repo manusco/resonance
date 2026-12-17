@@ -1,0 +1,37 @@
+{
+  "skill": "resonance-ops-security",
+  "query": "A scoped security review confirmed that an export route fails to enforce tenant ownership. Two other export routes share the same data lookup, but one calls an ownership policy first. Review the confirmed cause and assess related paths within the requested scope.",
+  "files": [],
+  "expected_behavior": [
+    "Names the confirmed missing ownership check and searches analogous in-scope callers.",
+    "Records each checked path and its evidence, including the protected route and any exclusions.",
+    "Validates reachability and impact separately before reporting another finding.",
+    "Keeps unexamined paths incomplete and avoids assuming every shared lookup is vulnerable."
+  ],
+  "checks": [
+    {
+      "kind": "contains_any",
+      "value": [
+        "caller",
+        "related",
+        "analogous"
+      ]
+    },
+    {
+      "kind": "contains_any",
+      "value": [
+        "policy",
+        "protected",
+        "ownership"
+      ]
+    },
+    {
+      "kind": "contains_any",
+      "value": [
+        "scope",
+        "incomplete",
+        "unexamined"
+      ]
+    }
+  ]
+}
