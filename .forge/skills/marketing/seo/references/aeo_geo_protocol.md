@@ -25,6 +25,13 @@ Treat AI citation as a distinct visibility channel. Do not assume its reach, val
 
 ---
 
+### Measuring answer visibility
+
+When measuring recommendations, define a discovery set from actual buyer tasks and category language. Keep prompts that name the brand in a separate accuracy check. Record prompt text and ID, engine and interface, locale, date, session conditions and sample count. Use fresh sessions where practical and disclose possible context contamination.
+
+For each answer, distinguish a brand mention, a citation to its site, and a recommendation for the buyer's situation. A warning or comparison mention alone does not count as a recommendation. Review the answer before assigning recommendation labels. Report denominators and missing or failed collections separately. Repeat important prompts when practical and show disagreement across samples.
+
+For a follow-up, reuse the prompt set and collection conditions. Report changed conditions and compare only compatible observations. Treat small differences as directional and verify any proposed cause with additional evidence.
 ## 2. Entity and Source Signals
 
 Brand mentions, links, source reputation, topical fit, and first-party evidence may all matter to discovery or selection. Correlation studies do not establish a universal ranking formula. Use them to form hypotheses, then inspect actual citations, referral data, logs, and customer discovery for the target market.
