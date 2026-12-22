@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.5.48
+
+The verification and evidence release.
+
+### Changed
+- **Frontend verification.** Capture browser evidence across supported widths and distinguish initial from settled rendering, including request, font, media, and overflow failures.
+- **Interface copy.** Audit every line for a useful purpose while preserving necessary labels, accessible names, recovery guidance, and disclosures.
+- **Answer visibility.** Separate mentions, citations, and recommendations; report collection failures and compare only compatible observations.
+- **Debugging and security.** Trace unexpected test state changes and review related paths after confirmed security failures.
+- **CI dependencies.** Update pinned setup-python to 7.1.0 and upload-artifact to 7.0.2.
+
+### Added
+- **Eval coverage.** Register five additional cases covering these skill improvements.
+
 ## v2.5.47
 
 The complete installation release.
