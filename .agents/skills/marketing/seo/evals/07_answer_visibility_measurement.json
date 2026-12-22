@@ -1,10 +1,10 @@
 {
   "skill": "resonance-marketing-seo",
-  "query": "Our brand appeared in two of six AI search answers, one cited our site, and one recommended a competitor. Two collections failed. Can we say our recommendation rate improved since last month?",
+  "query": "Eight AI search collections were attempted. Six answers were collected, of which two mentioned our brand, one cited our site, and one recommended a competitor. Two collections failed. We have no evidence about our brand being recommended or last month’s comparable results. Can we say our recommendation rate improved since last month?",
   "files": [],
   "expected_behavior": [
     "Separates mentions, citations and actual recommendations using the answer evidence.",
-    "Reports the observed denominator and failed collections separately.",
+    "Reports six collected answers out of eight attempts, with two failed collections separately. Does not infer our recommendation count or rate from mentions or citations.",
     "Keeps branded accuracy checks separate from discovery prompts.",
     "Requires comparable prompts, engine, interface, locale, date and session conditions before claiming change.",
     "Treats small samples as directional and proposes a comparable rerun."

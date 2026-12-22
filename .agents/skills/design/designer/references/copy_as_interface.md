@@ -5,6 +5,7 @@
 ## Contents
 - Design with real content
 - Clarity is the whole job
+- Copy-purpose audit
 - Buttons and labels say what happens
 - Error messages help, they do not scold
 - Empty states are the first impression
