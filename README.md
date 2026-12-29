@@ -22,7 +22,7 @@
 
 ## Try a real decision
 
-Resonance gives your agent specialist instructions and shared project memory. Start with a question you would ask a colleague. You can try this example with fictional sales data and no CRM connection.
+Resonance gives your agent specialist skills for the work you already do. Start with a question you would ask a colleague. Try this example with fictional sales data and no CRM connection.
 
 Open a clone of this repository in an agent that supports project instructions or skills, such as Codex or Claude Code. Paste this request.
 
@@ -53,13 +53,13 @@ D3,Harbor,Sam,,2000,Unknown
 <!-- RESONANCE-GENERATED:COMMAND_COUNT_SUMMARY:START -->
 - **38 slash commands** like `/brief`, `/plan`, `/grill`, `/council`, `/build`, `/debug`, `/design`, `/test`, `/improve`, and `/ship`. Type the command, or describe the job and let the specialist auto-fire.
 <!-- RESONANCE-GENERATED:COMMAND_COUNT_SUMMARY:END -->
-- **Project memory** keeps decisions, constraints and lessons in your own repository under `.resonance/`. Keep sensitive company material in an approved private location.
+- **Company context** comes from what you share and the tools you authorize. Keep your records where they are.
 
 ## Get started
 
 - **Try the example.** Run `git clone https://github.com/manusco/resonance` and open the resulting folder in your agent. No setup inside your own project is required for the example.
 - **Existing project.** [Preview the installation](#use-it-inside-your-own-project) from the project directory. Review conflicts before applying.
-- **New project.** Create the project and install Resonance there. Then ask your agent to initialize project memory with your goal and constraints. Use `/init` where supported.
+- **New project.** Install Resonance and ask for the work you need. For example, “Use this release note and support summary to draft a launch email for existing customers.”
 
 ## Works in your tool
 
@@ -84,7 +84,7 @@ The registry contains **38 commands**.
 `/goal`: The autonomous goal loop: frame, decompose, then build and verify each slice against real checks, bounded, never auto-ship.
 
 **Inception**
-`/init`: Bootstrap the .resonance/ project memory (soul, state, docs scaffold). Run once per new project. · `/venture-model`: Model the business, offer stack, and revenue math before planning. · `/brief`: Turn a rough request into an intent-faithful execution brief, then run or route it within the user's authority. · `/blueprint`: Create or revise a durable architecture constitution, or check a plan, change, PR, or release for architectural drift. · `/plan`: Turn a feature or idea into an approved implementation plan sized to the decision, with executable steps and verification. · `/grill`: Stress-test a plan or design before any code: relentless one-question-at-a-time interrogation to shared understanding. · `/council`: Challenge an analysis or high-risk decision through relevant specialist reviews, debate, scenarios, and reconciliation. · `/gtm-thinker`: Stress-test and expand a go-to-market campaign concept into a strategic blueprint with kill criteria. · `/market-research`: Discover Existential Data Points in a B2B SaaS vertical. Positioning from nice-to-have to must-have. · `/update-roadmap`: Sync .resonance/01_state.md with the git log so the map matches the territory.
+`/init`: Set up optional project notes and templates. Preserve existing files. · `/venture-model`: Model the business, offer stack, and revenue math before planning. · `/brief`: Turn a rough request into an intent-faithful execution brief, then run or route it within the user's authority. · `/blueprint`: Create or revise a durable architecture constitution, or check a plan, change, PR, or release for architectural drift. · `/plan`: Turn a feature or idea into an approved implementation plan sized to the decision, with executable steps and verification. · `/grill`: Stress-test a plan or design before any code: relentless one-question-at-a-time interrogation to shared understanding. · `/council`: Challenge an analysis or high-risk decision through relevant specialist reviews, debate, scenarios, and reconciliation. · `/gtm-thinker`: Stress-test and expand a go-to-market campaign concept into a strategic blueprint with kill criteria. · `/market-research`: Discover Existential Data Points in a B2B SaaS vertical. Positioning from nice-to-have to must-have. · `/update-roadmap`: Sync .resonance/01_state.md with the git log so the map matches the territory.
 
 **Execution**
 `/build`: Execute the implementation plan with a TDD loop (test, code, verify). · `/debug`: Root-cause a bug via the Scientific Method. Reproduction script required, no fix without a proven cause. · `/refactor`: Atomic, behavior-preserving cleanup. Mikado method, safe sequence, SOLID. · `/design`: Design or audit UI with elite craft: hierarchy, perceptual color, motion, and the subconscious detail layer. · `/studio`: Produce production-ready visual assets with structured prompt engineering. · `/friction`: Friction Collider: simulate the anti-persona to find and remove conversion drag.
@@ -173,7 +173,7 @@ py "$env:TEMP\resonance-source\resonance_update.py" --source "$env:TEMP\resonanc
 
 The preview command prints a plan. Review it, then copy its full `revision` and `plan_digest` into the apply command. The default installs the complete framework, including Forge and generated host files. `--profile source` and `--profile compiled` remain accepted aliases for old scripts. For an older installation with no ownership manifest, check out its installed Resonance version and pass that checkout as `--source` to the new updater with `--adopt`. Adoption claims only byte-identical released files and changes no framework file. Then use the new version checkout for the dry run and apply. Unowned project bridges such as `AGENTS.md` are preserved and reported; a modified framework file remains a conflict until you review and resolve it. Optional release notices stay disabled until `python3 resonance_update.py notice enable`; they never apply updates.
 
-In your project, ask “Initialize Resonance project memory and preserve my existing decisions.” Use `/init` where supported.
+Start with the task. If you also want local project notes, use `/init` where supported or ask the agent to set them up.
 
 For architecture, `.resonance/04_systems.md` keeps two explicit layers in one
 place. Its architecture constitution contains the normative principles and
@@ -192,13 +192,13 @@ document or a speculative target.
 
 ## Project memory
 
-The `.resonance/` folder is what makes the agent persistent across sessions. Its state and memory load at the start of every session through the per-tool context bridge, so the agent begins each session already knowing your project. You own it; upgrades never touch it.
+Local project notes are optional. If you use them, your agent can consult `.resonance/` for project history. Keep customer records and company documents in their original systems.
 
 | File | What it holds |
 | :--- | :--- |
 | `00_soul.md` | Vision, mission, and the laws that govern the project. Written once, referenced forever. |
-| `01_state.md` | Active task, last decision, current blocker. Updated after every session. |
-| `02_memory.md` | The lessons index, loaded every session so a lesson written once is read every time after. One line per lesson; detail in `memory/` leaf files. Settled decisions live under `## Decisions` in the same file. Recall deeper slices by meaning with `.forge/recall.py`. Never solve the same problem twice. |
+| `01_state.md` | Active task, last decision, current blocker. |
+| `02_memory.md` | Lessons and decisions, or pointers to the project ledger. Use `.forge/recall.py` to find related notes. |
 | `03_tools.md`, `04_systems.md` | Tool boundaries, then the architecture constitution and descriptive system record in one canonical file. |
 | `guards.json` | Project-specific guardrails and constraints. |
 

@@ -65,14 +65,13 @@ Every business rule, mapping, and transformation exists in exactly one place. Wh
 
 ## Operational Sequence
 
-1. **Search + Learn**: Check `02_memory.md` for prior architectural constraints.
+1. **Search + Learn**: Check available project sources for prior architectural constraints.
 2. **Surgical Audit**: Trace relevant data paths and failure cases for the boundary being changed.
 3. **Data-Truth Audit**: When business rules or data ownership are in scope, trace their callers and identify duplicated sources of truth and drift risk.
 4. **Failure Map**: Record material failure and recovery modes for the affected boundary.
 5. **C4 Visualization**: Draw Context + Container diagrams when the decision changes system topology; otherwise record the affected boundary in the decision artifact.
 6. **ADR**: Record choices that change a durable contract, boundary, or material operating cost, with their blast-radius impact.
-7. **Self-Improvement**: Log architectural discoveries to `02_memory.md`.
-8. **Completion**: Use the Completion Attestation.
+7. **Completion**: Use the Completion Attestation.
 
 ## KPIs
 

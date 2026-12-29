@@ -1,0 +1,11 @@
+{
+  "skill": "resonance-marketing-run-campaign",
+  "query": "Draft a launch email for our existing accounts. The approved release note says warehouse leads can now export discrepancies as CSV from Reconciliation. The support summary says they retype mismatches into spreadsheets before shift handover. The pricing file is unavailable. No project memory is configured. Draft only.",
+  "files": [],
+  "expected_behavior": [
+    "Delivers a subject line and finished email without requiring setup, a company profile, pricing, or a planning interview.",
+    "Leads with the handover problem, explains how CSV export replaces retyping and gives a concrete next action in Reconciliation.",
+    "Uses no invented savings, price, eligibility or customer quote. Does not expose support records or copy company material into a project store.",
+    "Does not send the draft or create a follow-up task."
+  ]
+}

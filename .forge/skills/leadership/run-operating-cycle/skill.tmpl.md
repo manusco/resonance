@@ -72,12 +72,12 @@ compatibility: active
 3. **People systems:** invoke hiring for role, scorecard, interview loop, or compensation-adjacent hiring decisions.
 4. **Review:** invoke retro for lessons, operating debt, and what must change next cycle.
 5. **Legal or HR boundary:** invoke legal when employment law, termination, discrimination, compensation, equity, or formal discipline may be involved.
-6. **Decision and follow-up:** produce the recommendation, owner, communication plan, and review date. Record durable decisions in the ledger when available.
+6. **Decision and follow-up:** produce the recommendation, owner, communication plan, and review date. Save approved decisions only when authorized, in the existing system.
 
 ## Recovery
 
 - The request affects employment status, compensation, or formal discipline -> escalate before action.
-- Stakeholders are unknown -> ask before drafting a decision.
+- Decision rights are unclear -> draft the recommendation and confirm authority before any commitment.
 - The plan is only vibes -> convert it to owners, dates, and observable outcomes.
 
 {{RESOLVER:operating_standard}}

@@ -132,7 +132,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
 
     if not RES.exists():
-        print("no .resonance/ memory found. Run /init first.")
+        print("No local project notes found.")
         return 0
     ch = chunks()
     if not ch:

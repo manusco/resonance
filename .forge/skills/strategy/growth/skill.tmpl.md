@@ -64,7 +64,7 @@ A launch is a momentum curve, not a point in time. Compare engagement trajectori
 ## Operational Sequence
 
 1. **Measure**: Start with the business outcome. Check tracking changes, duplicate events, qualification rules and cohort maturity before interpreting a change.
-2. **Diagnose**: When qualified demand falls or the channel mix shifts, compare channel mix and conversion within the same segments. If the totals cannot distinguish the causes, ask for that breakdown before recommending spend.
+2. **Diagnose**: When qualified demand falls or the channel mix shifts, compare channel mix and conversion within the same segments. If the totals cannot distinguish the causes, check the authorized channel breakdown or request just that report before recommending spend.
 3. **Experiment**: Pick one action the team can take now. State what evidence would change it and set the success threshold before running.
 4. **Route**: Hand channel execution to the owner skill with a clear brief.
 5. **Scale**: If successful, automate or scale the channel within its owner boundary.

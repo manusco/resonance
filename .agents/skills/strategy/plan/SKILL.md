@@ -105,7 +105,7 @@ Use the [Necessity Protocol](../../ops/core/references/necessity_protocol.md) wh
 ### Operation Modes
 - **Mode A (New Feature)**: Write a PRD. Focus on solving the real problem.
 - **Mode B (Refactor/Fix)**: Write an RFC. Simplify ruthlessly.
-- **Mode C (Evolution)**: Update the Soul (`00_soul.md`). Think different.
+- **Mode C (Evolution)**: Compare the proposed direction with existing project goals and flag any conflict.
 
 ### Action clarity
 Give each action a clear owner, verb, object, and verification. Split compound work when separate ownership or dependencies make the steps safer or easier to execute; do not split work to satisfy a timing or step-count quota.
@@ -116,6 +116,6 @@ Give each action a clear owner, verb, object, and verification. Split compound w
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

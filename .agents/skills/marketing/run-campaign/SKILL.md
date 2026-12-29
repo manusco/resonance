@@ -78,7 +78,9 @@ compatibility: active
 > **Output:** an approved campaign brief, channel assets, compliance checks, tracking plan, and launch proposal.
 > **Definition of Done:** The campaign has one business goal, one audience, approved claims, channel-specific assets, compliance review where needed, tracking instrumentation, and a dated outcome check. Nothing is published or spent without approval.
 
-For a new campaign, reuse the current product facts, buyer objections and permitted proof for this client. Check the price, plan, locale and quote permissions against their source before adapting the offer across channels. Drop withdrawn proof and resolve conflicting claims at the source.
+For a single asset, go straight to the relevant specialist and return the finished draft. Skip campaign planning, launch and tracking. For example, use the release note to establish what changed and support themes to identify the task it makes easier.
+
+For a new campaign, reuse approved product facts, buyer objections and permitted proof for this client. Verify price, plan, locale and quote permissions only where the message depends on them. Drop withdrawn proof and resolve conflicting claims at the source.
 
 For a completed campaign, skip launch preparation. Compare the intended outcome with observed results. Ask Analytics to reconcile conversions and Pipeline to verify disputed deal facts only when needed. Report what changed, what remains unknown and one decision the evidence supports.
 
@@ -86,7 +88,7 @@ For a completed campaign, skip launch preparation. Compare the intended outcome 
 
 1. **Strategic intake:** If the user presents one uncommitted campaign or positioning bet, dispatch `resonance-strategy-gtm-thinker`. If the user asks which growth problem or channel deserves investment, dispatch `resonance-strategy-growth`. If both decisions already exist, preserve them and invoke neither. Mentioning GTM or growth alone does not earn a dispatch. -> gate: the campaign may proceed, and the unresolved strategic owner is explicit.
 2. **Brief:** define audience, offer, promise, channels, budget, constraints, and the metric that decides success. -> gate: one primary outcome and guardrails exist.
-3. **Grill:** invoke `resonance-strategy-grill` on weak assumptions, audience proof, claims, and risk. -> gate: open owner questions are answered or deferred.
+3. **Check assumptions:** test audience and offer against available evidence. Use `resonance-strategy-grill` only for an explicitly requested challenge. -> gate: flag unresolved risks before launch.
 4. **Claims and compliance:** invoke `resonance-ops-legal` when outreach, privacy, consent, regulated claims, or contests are involved. -> gate: no high-risk claim ships without review.
 5. **Message:** invoke `resonance-marketing-copywriter` for the core argument, subject lines, hooks, CTAs, and anti-slop pass. -> gate: remove any unsupported factual claim.
 6. **Channel plan:** invoke lifecycle, content-distribution, paid-acquisition, or analytics as needed. -> gate: channel-specific requirements are named.
@@ -103,14 +105,14 @@ For a completed campaign, skip launch preparation. Compare the intended outcome 
 
 ## Recovery
 
-- Audience or offer is vague -> return to Grill.
+- Audience or offer is vague -> propose a provisional angle from available evidence. Ask only for the missing decision that would change it.
 - Claim lacks proof -> rewrite or remove it.
-- Compliance basis is unknown -> stop and ask for counsel or owner input.
+- Compliance basis is unknown -> withhold the affected action or claim until reviewed. Continue safe drafting.
 - Tracking cannot be verified -> do not call the campaign ready.
 - GTM Thinker rejects the hypothesis -> stop before asset production and return the evidence.
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

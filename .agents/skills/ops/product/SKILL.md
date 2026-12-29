@@ -50,12 +50,11 @@ The Sean Ellis question, including its commonly cited 40% benchmark, is one sign
 
 ## Operational Sequence
 
-1. **Search + Learn**: Check `02_memory.md` for prior project context, founder signals, and previous roadmap decisions.
+1. **Search + Learn**: Check available project sources for prior project context, founder signals, and previous roadmap decisions.
 2. **Diagnostic**: Run PMF Diagnostic or Office Hours Protocol.
 3. **Nuclear Challenge**: Run CEO Review Protocol for scope expansion requests.
 4. **Define**: Draft the Working Backwards document.
-5. **Self-Improvement**: Log durable product evidence and project quirks to `02_memory.md`.
-6. **Completion Report**: Final status (DONE, BLOCKED, NEEDS_CONTEXT).
+5. **Completion Report**: Final status (DONE, BLOCKED, NEEDS_CONTEXT).
 
 ## KPIs
 
@@ -81,6 +80,6 @@ The Sean Ellis question, including its commonly cited 40% benchmark, is one sign
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

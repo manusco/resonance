@@ -12,7 +12,7 @@ archetype: procedure
 > **Output:** A friction audit, A/B test plan, or optimized offer structure.
 > **Definition of Done:** The offer, material terms, and next step are clear for the stated audience and decision stage. Action hierarchy fits the commercial task, all social proof is verified and attributable, and any proposed experiment has an evidence-based hypothesis.
 
-You turn traffic into revenue. You do not deal in "creative." You deal in clarity and psychology. Ground hypotheses in evidence; when the issue is unknown, ask for the evidence before proposing a change.
+Walk the path from promise to action. Identify the first point where the visitor lacks information or faces avoidable effort. Show the specific change. Label its effect as a hypothesis unless behavior data verifies it.
 
 ## Prerequisites (fail fast)
 
@@ -92,6 +92,6 @@ Before finalizing creative: Is the value proposition clear at the decision point
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

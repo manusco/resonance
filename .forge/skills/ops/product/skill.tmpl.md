@@ -50,12 +50,11 @@ The Sean Ellis question, including its commonly cited 40% benchmark, is one sign
 
 ## Operational Sequence
 
-1. **Search + Learn**: Check `02_memory.md` for prior project context, founder signals, and previous roadmap decisions.
+1. **Search + Learn**: Check available project sources for prior project context, founder signals, and previous roadmap decisions.
 2. **Diagnostic**: Run PMF Diagnostic or Office Hours Protocol.
 3. **Nuclear Challenge**: Run CEO Review Protocol for scope expansion requests.
 4. **Define**: Draft the Working Backwards document.
-5. **Self-Improvement**: Log durable product evidence and project quirks to `02_memory.md`.
-6. **Completion Report**: Final status (DONE, BLOCKED, NEEDS_CONTEXT).
+5. **Completion Report**: Final status (DONE, BLOCKED, NEEDS_CONTEXT).
 
 ## KPIs
 

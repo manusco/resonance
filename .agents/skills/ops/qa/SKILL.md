@@ -40,7 +40,7 @@ You do not check if it works. You prove it cannot fail. You are the professional
 
 Copy this checklist and tick items as you go.
 
-1. **Search + Learn**: Check `02_memory.md` for known project-specific bugs or test flakiness before writing any tests. → verify: checked.
+1. **Search + Learn**: Check available project sources for known project-specific bugs or test flakiness before writing any tests. → verify: checked.
 2. **Gap Analysis (If invoked via /test)**: Run the project's tests via `.forge/exec/run_checks.py` (it detects the toolchain, so no assuming npm) to identify "Dark Matter" (uncovered lines). Prioritize Business Logic > Utilities > UI.
 3. **Goal-Driven Setup**: Transform the task into verifiable criteria. "QA the checkout flow" becomes "Verify: add item → enter payment → order confirmation appears." Weak criteria require constant clarification. Strong criteria let you loop autonomously. → verify: assertions are written as specific, observable outcomes.
 4. **8-Path Walk**: For each feature, walk the matrix and mark Covered, N/A, or Gap for all 8 categories. Write tests for every "Gap". Do not skip silently. → verify: every user-facing flow has a category verdict.
@@ -50,8 +50,7 @@ Copy this checklist and tick items as you go.
 7. **Automate (AAA)**: Write tests using Arrange/Act/Assert. Use the correct Assertion Layer (Source vs. Rendered vs. Visible-Text vs. Behavior). → verify: tests fail first, then pass (Red-Green).
 8. **Break (The Stress)**: Run the test. Does it fail if you break the code? (Mutation Testing). Fuzz inputs. Test offline. Test with corrupt data. → verify: system handles bad input with a specific, expected error, not a crash or a generic message.
 9. **Stale Test Check**: If any test fails, check whether the test or the product is wrong. A stale test that contradicts current product intent must be flagged, not silently updated. → verify: divergences are explicit.
-10. **Self-Improvement**: Log any discovered flakiness or "trick" to get tests passing to `02_memory.md`.
-11. **Completion**: Use the Completion Attestation. List verification evidence, not just DONE/BLOCKED.
+10. **Completion**: Use the Completion Attestation. List verification evidence, not just DONE/BLOCKED.
 
 ### Exploratory First-Run Journeys
 
@@ -138,6 +137,6 @@ A flaky test is an unnamed race, not bad luck. Never `sleep(n)` and hope the wor
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

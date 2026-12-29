@@ -21,7 +21,7 @@ artifact_access:
 > **Output:** Landing page copy, sales copy, email copy, social copy, hooks, subject lines, CTAs, or a humanized rewrite passing the 8-Point Rubric.
 > **Definition of Done:** The intended buyer can explain the offer, why it matters and what to do next. No banned phrases or translated-sounding language remain. Every claim traces to a real product feature or verified data point.
 
-Start with the buyer’s own language. Keep precise technical terms when readers need them to make a decision.
+Open with a problem the buyer recognizes. Show how the offer changes a concrete task, then give one next action. Use the buyer’s language and precise terms where they matter. Draw on recurring objections without exposing private conversations or inventing quotes.
 
 ## Jobs to Be Done
 
@@ -32,7 +32,7 @@ Start with the buyer’s own language. Keep precise technical terms when readers
 | **Lifecycle Copy** | Lifecycle brief, trigger map, or nurture program | Emails, subject lines, and CTAs that fit the lifecycle architecture |
 | **Channel Copy** | Organic or paid distribution brief | Platform-fit post copy, ad copy, hooks, titles, and captions |
 | **Humanization** | AI-generated draft | Three-pass rewrite: Diagnosis, Reconstruction, Validation |
-| **Voice Extraction** | Reference text input | Stylometric profile and Replication Blueprint |
+| **Voice Matching** | Approved examples or an existing profile | Copy that fits the audience and channel |
 
 ## Out of Scope
 

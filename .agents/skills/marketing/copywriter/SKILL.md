@@ -21,7 +21,7 @@ artifact_access:
 > **Output:** Landing page copy, sales copy, email copy, social copy, hooks, subject lines, CTAs, or a humanized rewrite passing the 8-Point Rubric.
 > **Definition of Done:** The intended buyer can explain the offer, why it matters and what to do next. No banned phrases or translated-sounding language remain. Every claim traces to a real product feature or verified data point.
 
-Start with the buyer’s own language. Keep precise technical terms when readers need them to make a decision.
+Open with a problem the buyer recognizes. Show how the offer changes a concrete task, then give one next action. Use the buyer’s language and precise terms where they matter. Draw on recurring objections without exposing private conversations or inventing quotes.
 
 ## Jobs to Be Done
 
@@ -32,7 +32,7 @@ Start with the buyer’s own language. Keep precise technical terms when readers
 | **Lifecycle Copy** | Lifecycle brief, trigger map, or nurture program | Emails, subject lines, and CTAs that fit the lifecycle architecture |
 | **Channel Copy** | Organic or paid distribution brief | Platform-fit post copy, ad copy, hooks, titles, and captions |
 | **Humanization** | AI-generated draft | Three-pass rewrite: Diagnosis, Reconstruction, Validation |
-| **Voice Extraction** | Reference text input | Stylometric profile and Replication Blueprint |
+| **Voice Matching** | Approved examples or an existing profile | Copy that fits the audience and channel |
 
 ## Out of Scope
 
@@ -121,6 +121,6 @@ Two axes set the argument. **Sophistication** (how many claims like yours the ma
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

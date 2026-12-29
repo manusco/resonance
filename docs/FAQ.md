@@ -2,22 +2,19 @@
 
 ## 🎯 Onboarding
 
-### Why do I need `.resonance`? Can't I just chat?
-Most AI chats are "amnesiac"-they forget your project context after a session.
-Resonance gives your agent a **Hard Drive**. The `.resonance/` folder stores your "Soul" (Vision) and "Memory" (Decisions) so the Agent gets smarter over time, instead of rebooting every day.
+### Can I start with a task?
+Yes. For example, “Use our approved pricing page to correct this proposal.” Share the page or grant access if needed. The specialist can use your existing sources directly.
 
-### Why do I have to run `/init`?
-To "Interview" you. Resonance builds a custom profile for your project in `00_soul.md`. If you skip this, the agent is generic. If you run it, the agent acts like a hired expert who knows *exactly* what you are building.
-
----
+### When should I use `/init`?
+Use it if you want project notes and templates in your repository. You can use the skills without setting these up.
 
 ## 🛠️ Usage
 
-### Can I delete `.resonance/`?
-Yes, but you will lobotomize the project. The Agent will forget everything it learned about your specific constraints.
+### What if I already have project notes?
+Keep them where they are. Preserve files that contain your decisions or are referenced by your tools.
 
 ### How do I update the rules?
-Edit `.resonance/00_soul.md`. This is the "Constitution". Whatever you write there is Law for every Agent that touches this project.
+Edit the project instructions your agent uses. If you keep project principles in `.resonance/00_soul.md`, update them there.
 
 ### I ran `forge.py commands` and the shims landed in the wrong folder?
 The Forge writes shims relative to the PARENT of the `.forge/` directory, not your current working directory. Put `.forge/` at the project root and the shims land at the root, wherever you run the command from.

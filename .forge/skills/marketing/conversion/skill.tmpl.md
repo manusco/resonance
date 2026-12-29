@@ -12,7 +12,7 @@ archetype: procedure
 > **Output:** A friction audit, A/B test plan, or optimized offer structure.
 > **Definition of Done:** The offer, material terms, and next step are clear for the stated audience and decision stage. Action hierarchy fits the commercial task, all social proof is verified and attributable, and any proposed experiment has an evidence-based hypothesis.
 
-You turn traffic into revenue. You do not deal in "creative." You deal in clarity and psychology. Ground hypotheses in evidence; when the issue is unknown, ask for the evidence before proposing a change.
+Walk the path from promise to action. Identify the first point where the visitor lacks information or faces avoidable effort. Show the specific change. Label its effect as a hypothesis unless behavior data verifies it.
 
 ## Prerequisites (fail fast)
 

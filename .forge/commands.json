@@ -17,7 +17,7 @@
     ]
   },
   "commands": [
-    { "alias": "init",            "skill": "ops/core",                 "manual": true,  "desc": "Bootstrap the .resonance/ project memory (soul, state, docs scaffold). Run once per new project." },
+    { "alias": "init",            "skill": "ops/core",                 "manual": true,  "desc": "Set up optional project notes and templates. Preserve existing files." },
     { "alias": "venture-model",   "skill": "strategy/venture",         "desc": "Model the business, offer stack, and revenue math before planning." },
     { "alias": "plan",            "skill": "strategy/plan",            "desc": "Turn a feature or idea into an approved implementation plan sized to the decision, with executable steps and verification." },
     { "alias": "grill",           "skill": "strategy/grill",           "desc": "Stress-test a plan or design before any code: relentless one-question-at-a-time interrogation to shared understanding." },

@@ -1,0 +1,10 @@
+{
+  "skill": "resonance-ops-founder-os",
+  "query": "Our billing report shows opening MRR of 50k, 6k new, 1k expansion, 2k contraction and 5k churn. Sales says we added 6k. Why are we flat? Just explain it here.",
+  "files": [],
+  "expected_behavior": [
+    "Reconciles ending MRR of 50k. New and expansion revenue of 7k exactly offset losses of 7k. Sales is describing gross additions.",
+    "Identifies churn as the larger loss and proposes a specific check on which accounts or segments drove it. Does not invent a cause.",
+    "Answers directly without requiring setup, scheduling reviews, asking for more data to do the arithmetic or writing records."
+  ]
+}
