@@ -672,7 +672,7 @@
     ".forge/tests/test_semantic_contracts.py": "d5ce5899e1abbbac8578029d6e8d155a320a989488646caa26f906538a1297da",
     ".forge/tests/test_skill_graph.py": "abaa48bfd09ee130303d0330bb5b83e4989b0bb326836a7f3e8dd913c78a70b3",
     ".forge/tests/test_systems_template.py": "ca1944d4fe64118d8df8d9574ccfc73fd7c3489d0a8e47efb745ed9e555ddca7",
-    ".forge/tests/test_update.py": "be27b566959790628af27be1b079ab9710ce33f66a875063224c69f39102a9dd",
+    ".forge/tests/test_update.py": "f2b59a154f270b2ece63fa57e526f30dfde9a3a26ad79cf9096b703552100975",
     ".forge/tests/test_update_legacy_manifest.py": "c49874f4297d2f335b2eaba08e489e054479f4533d7bfa9f2cc53a04ab37ac93",
     ".forge/tests/test_validate_skill.py": "9b20f8f26e18849694d08e4bb327fe218303ecd8b07cb43e7290958d55efd152"
   },
