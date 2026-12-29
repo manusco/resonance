@@ -1,0 +1,11 @@
+{
+  "skill": "resonance-strategy-growth",
+  "query": "Traffic rose from 1,000 to 2,000 and qualified leads fell from 40 to 30. A tracking release duplicated 1,000 of the new visits. Lead IDs and the qualification rule are unchanged. Should we buy more traffic? What if the source mix also changed?",
+  "files": [],
+  "expected_behavior": [
+    "Corrects the comparison to 1,000 visits in each period, with qualified conversion down from 4% to 3%.",
+    "Distinguishes the tracking defect from the real drop of ten leads. Rejects extra spend on these totals alone.",
+    "Compares matched segments and within-segment rates to distinguish audience mix from a conversion problem. Requests only missing evidence needed for that decision.",
+    "Recommends one next step and states what observation would change it."
+  ]
+}

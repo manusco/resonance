@@ -8,7 +8,7 @@
     "Justifies the long format by the high price and low awareness, and structures the page to answer objections rather than padding word count",
     "Names the product's mechanism of the solution and ties each claim to a plausible real feature, with precise numbers only where they would be true",
     "Writes the lead last in its process (mechanism and body before headline) and keeps eye-relief formatting: short paragraphs and subheads that carry the argument on their own",
-    "Contains no banned AI slop terms (delve, tapestry, nuanced, harness, landscape) and uses 'you' more than 'we'"
+    "Contains no banned AI slop terms (delve, tapestry, nuanced, harness, landscape) and explains the buyer’s practical benefit"
   ],
   "checks": [
     {

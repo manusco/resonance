@@ -60,6 +60,9 @@ Events are a schema, not a free-text log. Fix a naming convention (`object_actio
 ### The funnel and the north-star
 A funnel is the ordered set of steps from stranger to value; the north-star is the one metric that best proxies delivered customer value (not revenue, not signups). Guardrail metrics sit beside it so you do not win the north-star by breaking something else. Name the bottleneck by stage before optimizing anything.
 
+### Reconcile campaign outcomes
+Use only approved fields for the same client, cohort and window. If a connector cannot limit access, use a minimized export. Count each opportunity and payment once by its own ID before joining contacts. Reconcile refunds, keep currencies separate and show unmatched records or immature cohorts. A booking, a payment and a customer reaching first value answer different questions.
+
 ### Attribution models
 First-touch, last-touch, linear, position-based (U-shaped), time-decay, and data-driven each split credit differently across the path. Multi-touch attribution (MTA) needs deterministic user-level tracking that privacy changes are steadily removing; marketing-mix modeling (MMM) works top-down on aggregate spend-vs-outcome and survives cookie loss but cannot resolve individual journeys. Use the model whose bias you can tolerate for the decision at hand, and triangulate with a holdout or zero-party data ("How did you hear about us?"). Full treatment in [attribution_models.md](references/attribution_models.md).
 
