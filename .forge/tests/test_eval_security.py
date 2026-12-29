@@ -54,7 +54,8 @@ class EvalSecurityTests(unittest.TestCase):
 
     @mock.patch.object(evals, "run_model", return_value='["false"]')
     def test_judge_rejects_non_boolean_json(self, _run):
-        self.assertEqual(evals.judge(["judge"], "q", "o", ["r"]), [False])
+        with self.assertRaises(evals.ModelFailure):
+            evals.judge(["judge"], "q", "o", ["r"])
 
     def test_holdout_must_be_outside_repository(self):
         with self.assertRaises(ValueError):

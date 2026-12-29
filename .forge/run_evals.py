@@ -262,15 +262,14 @@ def judge(cmd: list[str], query: str, output: str, rubric: list[str]) -> list[bo
          f"TASK:\n{query}\n\nOUTPUT:\n{output}\n\nRUBRIC (each item pass or fail):\n{items}\n\n"
          f"Reply with ONLY a JSON array of booleans, one per rubric item, e.g. [true,false,true].")
     raw = run_model(cmd, p)
-    m = re.search(r"\[[^\]]*\]", raw)
     try:
-        vals = json.loads(m.group(0)) if m else []
-        if (not isinstance(vals, list) or len(vals) != len(rubric)
-                or any(type(v) is not bool for v in vals)):
-            return [False] * len(rubric)
-        return vals
-    except Exception:
-        return [False] * len(rubric)
+        vals = json.loads(raw)
+    except ValueError:
+        vals = None
+    if (not isinstance(vals, list) or len(vals) != len(rubric)
+            or any(type(v) is not bool for v in vals)):
+        raise ModelFailure(cmd, 1, "", "invalid judge response")
+    return vals
 
 
 CHECK_KINDS = ("regex_absent", "regex_present", "contains_any", "contains_all",
@@ -349,6 +348,26 @@ def evals_dir_hash(skill_path: str) -> str:
             h.update(f.name.encode("utf-8"))
             h.update(f.read_bytes())
     return h.hexdigest()[:16]
+
+
+def validation_record(path, cases, body, cmd, jcmd, reps, base, **identity):
+    """Fingerprint private inputs and effective context without storing their text."""
+    items = []
+    for sk, ev in cases:
+        if skill_rel(sk) != path:
+            continue
+        data = json.loads(ev.read_text(encoding="utf-8"))
+        context = build_prompt(data, None, selected_path=path)
+        items.append((ev.name, run_evidence.sha256_file(ev), run_evidence.hash_item("context", context)["hash"]))
+    def digest(value):
+        return run_evidence.hash_item("input", value)["hash"]
+
+    identity["environment"] = [os.getenv("RESONANCE_" + key) for key in
+                               ("EVAL_HOST", "TOOL_PROFILE", "PERMISSION_PROFILE")]
+    return {"identity": identity, "body": digest(body), "public": evals_dir_hash(path),
+            "holdout": digest(sorted(items)), "count": len(items), "reps": reps,
+            "commands": digest([cmd, jcmd]), "calibration": digest(base.get("calibration")),
+            "scorer": run_evidence.sha256_file(Path(__file__))}
 
 
 def load_baseline(out_dir: Path) -> dict:
@@ -535,6 +554,8 @@ def main(argv: list[str]) -> int:
                     help="approved baseline identifier; required by --score and recorded in replay provenance")
     ap.add_argument("--promotion", action="store_true",
                     help="fail closed unless promotion-grade provenance is configured")
+    ap.add_argument("--calibration-id", default=os.environ.get("RESONANCE_CALIBRATION_ID", ""),
+                    help="approved human-gold calibration record, required for later KEEP verdicts")
     ap.add_argument("--model-revision", default=os.environ.get("RESONANCE_MODEL_REVISION", ""))
     ap.add_argument("--judge-revision", default=os.environ.get("RESONANCE_JUDGE_REVISION", ""))
     ap.add_argument("--seed", default=os.environ.get("RESONANCE_EVAL_SEED", ""),
@@ -595,8 +616,11 @@ def main(argv: list[str]) -> int:
             print(f"refusing evidence root: {exc}")
             return 2
 
+    evidence_saved = False
+
     def finish(code: int, *, result_data: object | None = None,
                failure: str = "", reps_used: int = 1) -> int:
+        nonlocal evidence_saved
         if evidence_run is None:
             return code
         try:
@@ -669,6 +693,7 @@ def main(argv: list[str]) -> int:
                 latency_ms=int((time.monotonic() - started) * 1000),
                 result_payloads={"results.json": safe_result} if safe_result is not None else None,
             )
+            evidence_saved = True
             print(f"evidence: {path}")
         except Exception as exc:
             print(f"evidence write failed: {exc}")
@@ -720,6 +745,16 @@ def main(argv: list[str]) -> int:
             print(f"  ERROR {problem}")
         return finish(1, failure="eval oracle verification failed", reps_used=reps)
     oracle = eval_integrity.snapshot()
+    def records():
+        out = private_eval_dir()
+        base = load_baseline(out) if out else {}
+        return {skill_rel(sk): validation_record(
+            skill_rel(sk), cases, skill_body(sk), cmd, jcmd, reps, base,
+            model_id=args.model_id, judge_id=args.judge_id, baseline_id=args.baseline_id,
+            model_revision=args.model_revision, judge_revision=args.judge_revision,
+            calibration_id=args.calibration_id, seed=args.seed) for sk in {sk for sk, _ in cases}}
+
+    validation = records() if args.score else {}
     holdout_before = file_hashes([ev for _, ev in cases]) if args.score else {}
     try:
         with ThreadPoolExecutor(max_workers=max(1, args.parallel)) as pool:
@@ -731,7 +766,7 @@ def main(argv: list[str]) -> int:
         print(f"stderr: {exc.stderr[:1000]}")
         return finish(1, failure=str(exc), reps_used=reps)
     mutations = eval_integrity.verify(oracle)
-    if args.score and holdout_before != file_hashes([ev for _, ev in cases]):
+    if args.score and (holdout_before != file_hashes([ev for _, ev in cases]) or validation != records()):
         mutations.append("protected holdout changed during execution")
     if mutations:
         print("eval aborted: the eval oracle changed during execution")
@@ -745,6 +780,9 @@ def main(argv: list[str]) -> int:
         s = data["summary"]
         print(f"scorecard: {s['measured']} skills measured, {s['proven']} proven, "
               f"{s['weak']} weak, {s['dead']} dead case(s)")
+        status = finish(1 if s["weak"] else 0, result_data=results, reps_used=reps)
+        if not evidence_saved:
+            return 1
         out = private_eval_dir()
         if out:
             out.mkdir(parents=True, exist_ok=True)
@@ -757,14 +795,15 @@ def main(argv: list[str]) -> int:
                 skills_base[r["path"]] = {"lift": r["lift"], "with": r["with"],
                                           "without": r["without"], "cases": r["cases"],
                                           "reps": reps, "judge": judge_cmd_s, "date": today,
-                                          "evals_hash": evals_dir_hash(r["path"])}
+                                          "evals_hash": evals_dir_hash(r["path"]),
+                                          "validation": validation[r["path"]]}
             save_baseline(out, base)
             print(f"wrote {out / 'EVAL_SCORECARD.md'} and updated {out / 'eval_baseline.json'} "
                   f"(results stay private) plus .forge/eval_results.json scratch")
         else:
             print("wrote .forge/eval_results.json (local scratch). No private results directory "
                   "is configured, and results never land in the repo; see docs/EVALS.md.")
-        return finish(1 if s["weak"] else 0, result_data=results, reps_used=reps)
+        return status
 
     failed = 0
     for r in results:

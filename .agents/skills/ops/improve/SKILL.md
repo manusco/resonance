@@ -45,9 +45,9 @@ You do not "polish" skills by feel. A skill improves only when the number moves,
 
 ## Prerequisites (fail fast)
 
-- [ ] A private scorecard exists (`.forge/eval_results.json` is only local scratch). If not, prepare an approved external holdout, evidence root, distinct answerer and judge commands and model IDs, plus human-gold judge calibration as specified in `docs/evals/private-behavioral-baseline.md`. Then run `python .forge/run_evals.py --score --holdout-dir <private-holdout> --evidence-root <private-evidence> --model-cmd <answerer-command> --model-id <provider/answerer-version> --judge-cmd <independent-judge-command> --judge-id <provider/judge-version> --baseline-id <approved-baseline-id> --reps 3`. Never score public cases as a substitute for a protected behavioral baseline.
+- [ ] A private scorecard exists (`.forge/eval_results.json` is only local scratch). If not, prepare an approved external holdout, evidence root, distinct answerer and judge commands and model IDs, plus human-gold judge calibration as specified in `docs/evals/private-behavioral-baseline.md`. Then run `python .forge/run_evals.py --score --holdout-dir <private-holdout> --evidence-root <private-evidence> --model-cmd <answerer-command> --model-id <provider/answerer-version> --judge-cmd <independent-judge-command> --judge-id <provider/judge-version> --baseline-id <approved-baseline-id> --model-revision <revision> --judge-revision <revision> --calibration-id <approved-human-gold-record> --reps 3`. Never score public cases as a substitute for a protected behavioral baseline.
 - [ ] Answerer AND judge models are configured (`RESONANCE_MODEL_CMD` and `RESONANCE_JUDGE_CMD`, different models). Without them you can propose changes but cannot prove them, so stop and say so.
-- [ ] Statistical noise calibration exists (`python .forge/improve.py calibrate`, a one-time A/A noise-floor run). This is separate from human-gold calibration of the judge. Without it remeasure prints numbers but refuses verdicts.
+- [ ] Statistical noise calibration exists (`python .forge/improve.py calibrate`, a one-time A/A noise-floor run). This is separate from human-gold calibration of the judge. Calibrate before scoring the original body. Without matching calibration remeasure refuses verdicts.
 
 ## Algorithm
 
@@ -58,8 +58,8 @@ Copy this checklist and tick items as you go.
 3. **Diagnose body vs rubric.** Read the skill and its evals. Decide: is the BODY weak (the skill does not add enough over the base model), or is the RUBRIC coarse (the eval cannot see the value the skill already adds)? See body_vs_rubric. → verify: the cause is named, not guessed.
 4. **Make one targeted change in `.forge` SOURCE.** Either sharpen the body (add the missing rigor, the concrete step, the decision the base model skips) or sharpen the rubric (make it a HARDER, more discriminating test). One change, one hypothesis. → verify: exactly one skill or rubric was edited.
 5. **Rebuild and validate.** `python .forge/forge.py build <skill>`, then `validate_skill.py` and `validate_library.py`. → verify: clean.
-6. **Re-measure (the gate).** `python .forge/improve.py remeasure <skill-path>`. Keep the change ONLY on a KEEP verdict. REVERT means revert now. NEW BASELINE means the rubric changed: run the scored re-baseline before any verdict. UNCALIBRATED means run `calibrate` once first. → verify: kept changes carry a KEEP verdict; the rest reverted.
-7. **Record.** Add one line under `## Decisions` in `.resonance/02_memory.md`: improved <skill>, what changed, and the lift delta. → verify: logged.
+6. **Re-measure (the gate).** `python .forge/improve.py remeasure <skill-path>`. Supply the same protected validation directory, identity and revision flags, commands, calibration ID and repetitions used to score the original. Never reuse sealed promotion cases. Keep the change ONLY on a KEEP verdict. REVERT means revert now. NEW BASELINE means the rubric changed: run the scored re-baseline before any verdict. UNCALIBRATED means run `calibrate` once first. → verify: kept changes carry a KEEP verdict; the rest reverted.
+7. **Record.** Record the measured change and candidate digest in private evidence. Keep the framework memory scaffold clean. → verify: logged.
 8. **Bound the pass.** Improve a few skills (roughly 3 to 5), then stop and report the deltas. Do not grind the whole library in one run. → verify: stopped and summarized.
 
 ## The one rule that keeps this honest
