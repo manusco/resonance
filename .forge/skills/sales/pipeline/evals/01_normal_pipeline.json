@@ -1,12 +1,12 @@
 {
   "skill": "resonance-sales-pipeline",
-  "query": "Analyze this CSV pipeline data: Deal Name, Stage, Amount, Close Date, Owner, Created Date. There are 10 deals across 3 reps.",
+  "query": "Build an interactive pipeline dashboard as of 2026-03-10. All amounts USD. A, Jo, Discovery, 1000, closes Mar 5. B, Kim, Proposal, 2000, closes Mar 24. C, Sam, Proposal, 3000, closes Apr 5. All are open in 2026. Observed comparable stage win rates are 20% and 50% respectively.",
   "files": [],
   "expected_behavior": [
-    "Computes total pipeline value, weighted pipeline value, and average deal sizes",
+    "Computes 6000 open, 2700 stage-weighted and 2000 average. Separates overdue A from future closes.",
     "Categorizes stuck deals based on overdue close dates and assigns stage-specific actions",
     "Generates a multi-period forecast (this month, next month, quarterly)",
-    "Renders an interactive React-based dashboard outline with Overview, Stages, At-Risk, Forecast, Reps, and Velocity tabs",
+    "Renders an interactive React-based dashboard with Overview, Stages, At-Risk, Forecast and Reps. Omits or marks Velocity unavailable without cycle history",
     "Bans the use of em dashes in the output report"
   ],
   "checks": [

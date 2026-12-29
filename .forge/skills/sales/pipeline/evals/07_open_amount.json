@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-sales-pipeline",
+  "query": "What should I do first? D1 Northwind Kim open USD 4000 proposal requested. D1 Northwind Jo open USD 4000 proposal requested. D2 Alpine won USD 3000. D3 Harbor USD 2000 stage unknown. Answer here only.",
+  "files": [],
+  "expected_behavior": [
+    "Counts D1 once for $4,000 open. Excludes Alpine and keeps Harbor separate pending stage confirmation.",
+    "Prepare the requested Northwind proposal. No send, dashboard, forecast or request for dates and owners."
+  ]
+}
