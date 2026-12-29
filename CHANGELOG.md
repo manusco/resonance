@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.6.0
+
+### Changed
+- **Start with a task.** Specialists use the context you provide and consult relevant sources you authorize. Use `/init` if you want local project notes.
+- **Marketing and sales.** Request a single draft directly, check offer claims against approved sources, and compare qualified demand across channels. The README includes a sales pipeline example you can try without a CRM.
+- **Search visibility.** Search audits respect crawler preferences and distinguish observed mentions, citations and recommendations.
+
+### Fixed
+- **Startup.** The launchers check for installed skills even when project notes are absent.
+- **Verification.** Skill evaluations reject unsupported improvement claims. Search reports flag missing or conflicting evidence. Campaign and revenue checks retain failed results when other checks pass.
+- **Project tools.** Improved multilingual recall, specialist routing and browser cleanup.
+
 ## v2.5.48
 
 The verification and evidence release.
