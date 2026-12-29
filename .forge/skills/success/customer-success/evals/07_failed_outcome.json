@@ -1,0 +1,8 @@
+{
+  "skill": "resonance-success-customer-success",
+  "query": "Renewal review: logins doubled, but payroll exports failed in three consecutive runs. The sponsor says the only reason they bought was error-free payroll. Should we upsell?",
+  "files": [],
+  "expected_behavior": [
+    "Defers expansion. Prioritizes restoring exports and verifying a successful payroll run with the sponsor. Does not promise a date or treat activity as value."
+  ]
+}

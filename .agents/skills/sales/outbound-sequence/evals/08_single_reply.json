@@ -1,0 +1,8 @@
+{
+  "skill": "resonance-sales-outbound-sequence",
+  "query": "Draft one follow-up to the payroll lead who requested a cutover plan yesterday. We can offer a 20-minute readiness review. Do not send.",
+  "files": [],
+  "expected_behavior": [
+    "One usable draft addressing the request with a relevant next step. No invented attachment, meeting time, sequence or send."
+  ]
+}

@@ -1,13 +1,11 @@
 {
   "skill": "resonance-sales-pipeline",
-  "query": "Review this pipeline dataset. All deals are missing close dates.",
+  "query": "Can you estimate cycle time and forecast this month? As of May 21, 2026 our only two deals are open. Created May 1 and May 11 this year. No close dates or past outcomes.",
   "files": [],
   "expected_behavior": [
-    "Identifies that close dates are missing across the dataset",
-    "Skips the Forecast tab calculations cleanly without crashing or failing",
-    "Calculates sales velocity using creation-to-present metrics",
-    "Uses only forward slashes in link references",
-    "Declares a clear list of data validation warnings at the top of the dashboard"
+    "Reports open ages of 20 and 10 days, averaging 15 days.",
+    "Does not call open age sales velocity or completed cycle time. No dated forecast.",
+    "Identifies closed history for cycle length and expected close dates for the forecast."
   ],
   "checks": [
     {

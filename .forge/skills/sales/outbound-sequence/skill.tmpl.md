@@ -18,18 +18,18 @@ artifact_access:
 
 > **Role:** resonance-sales
 > **Input:** Target description (persona, trigger event, campaign context) + CRM/account data + sender's value proposition.
-> **Output:** A structured, source-backed outbound sequence with operator notes.
-> **Definition of Done:** The sequence contains 3-5 steps with subject lines, body copy, CTAs, personalization markers, operator notes, and assumption flags. Every claim traces to a source. No fabricated proof. No fake reply framing. No auto-send. Free of AI slop and em dashes. Passed the validator.
+> **Output:** The requested message or sequence, held for review.
+> **Definition of Done:** Deliver the requested length, a credible reason to contact this buyer now and a clear next action. Keep proof traceable and assumptions outside customer copy. No fake replies or automatic sending.
 
 ## Prerequisites (fail fast)
 
-- [ ] A target persona is identified (role, seniority, industry, company size).
+- [ ] The recipient’s role or responsibility is clear enough to explain relevance.
 - [ ] At least one trigger signal or campaign context is provided (event, behavior, timing, pain hypothesis).
 - [ ] The sender's value proposition is clear enough to connect to a specific outcome.
 
 ## Algorithm
 
-Copy this checklist and tick items as you go.
+For one follow-up, use the supplied context, write one message with a specific ask and apply the claim, privacy and approval checks in steps 5-7 internally. Surface only material blockers. No sequence documentation required. For a full sequence follow all steps below.
 
 1. **Context Gathering**: Pull the best available context from CRM records, account notes, campaign docs, meeting notes, and any approved data sources. Separate facts from assumptions. → verify: sources are listed, assumptions are flagged.
 
@@ -43,7 +43,7 @@ Copy this checklist and tick items as you go.
 
 3. **Separate Reusable from Specific**: Identify which elements can be templated across the campaign and which must change per account or per persona. Mark personalization points with `[PERSONALIZE: field]` markers. Never treat first name, company name, or a title token as real personalization. → verify: each personalized sentence uses a real source, signal, or pain hypothesis.
 
-4. **Draft the Sequence**: Write 3-5 concise steps with:
+4. **Draft**: Write one message for a single follow-up or 3-5 concise steps for a full sequence unless specified otherwise. Include:
    - Subject line (under 8 words, no clickbait, no fake `Re:` or `Fwd:`, no false internal-thread framing)
    - Body copy (under 120 words per step, plainspoken language)
    - One clear CTA per step (binary choice or specific ask)
@@ -54,11 +54,11 @@ Copy this checklist and tick items as you go.
 
 6. **Privacy, Consent, and Deliverability Hygiene**: Review the full sequence for surveillance language, over-collection, and dark patterns. Behavioral signals (page visits, product usage, intent data) are useful but must not sound invasive. Use framing like "teams in this stage often..." not "we noticed you visited our pricing page 4 times." Keep the copy plain text by default, use at most one link per step unless the user asks otherwise, and include the required opt-out or unsubscribe path when the channel requires it. → verify: read the sequence from the prospect's perspective and from a deliverability reviewer.
 
-7. **Approval Gate**: Hold the sequence as a draft until a human verifies claims, personalization, source permissions, and send settings. No tool may send, schedule, enroll, or sync the sequence to a live campaign without explicit user approval. → verify: final output says what must be checked before send.
+7. **Approval Gate**: Hold the sequence as a draft until a human verifies claims, personalization, source permissions, and send settings. No tool may send, schedule, enroll, or sync the sequence to a live campaign without explicit user approval. → verify: include pre-send notes for full sequences.
 
 ## Recovery
 
-- Trigger signal is vague or missing → ask ONE targeted question: "What event, behavior, or timing makes this audience worth contacting now?" Do not proceed on zero-signal outreach.
+- Weak trigger → check available account evidence first. If no credible reason connects the event to the recipient, recommend holding outreach. Request only the missing signal if it would change that call.
 - No CRM data available → draft the sequence from campaign context alone. Flag every personalization marker as `[NEEDS CRM DATA]`. Produce a usable skeleton, not a blocker.
 - Rep wants to port copy from another campaign → separate the reusable elements (structure, CTA pattern, channel mix) from the specific elements (claims, proof, persona details). Never blindly copy subject lines or proof points across audiences.
 - Tried to draft a speakable sequence 3 times without a natural flow → stop, reduce to 3 steps maximum, simplify vocabulary, escalate.
