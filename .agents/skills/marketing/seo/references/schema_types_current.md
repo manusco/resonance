@@ -1,8 +1,8 @@
-# Schema Types - Current Status (April 2026)
+# Schema Types - Current Status (December 2026)
 
 > Which Schema.org types to use, which are restricted, which are deprecated.
 
-## ACTIVE (Recommend Freely)
+## Candidate types for matching visible content
 
 ### Core Business
 - `Organization`, `LocalBusiness` (+ subtypes), `Service`
@@ -28,20 +28,11 @@
 
 ---
 
-## RESTRICTED (Only for Specific Sites)
+## FAQPage
 
-| Type | Restriction | Date |
-|------|-------------|------|
-| **FAQPage** | Google rich results: government and healthcare sites ONLY | August 2023 |
+Google [retired FAQ rich results](https://developers.google.com/search/updates), including government and health sites. Valid markup can still serve another consumer. Keep useful questions visible and avoid promises about AI citations.
 
-**Guidance for FAQPage:**
-- Existing FAQPage on commercial sites → Flag as Info priority (not Critical), noting AI/LLM citation benefit still exists
-- Adding new FAQPage to commercial sites → Not recommended for Google benefit
-- FAQ content itself is still valuable for AI citability - just don't expect Google rich results
-
----
-
-## DEPRECATED (Never Recommend)
+## Retired Google search features
 
 | Type | Status | Date |
 |------|--------|------|

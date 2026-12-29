@@ -6,7 +6,7 @@
 
 - [1. Evidence Boundary](#1-evidence-boundary)
 - [2. Entity and Source Signals](#2-entity-and-source-signals)
-- [3. The GEO Scoring Framework (5 Dimensions)](#3-the-geo-scoring-framework-5-dimensions)
+- [3. Five GEO checks](#3-five-geo-checks)
 - [4. AI Crawler Management](#4-ai-crawler-management)
 - [5. llms.txt Standard](#5-llmstxt-standard)
 - [6. Experimental Machine Signals](#6-experimental-machine-signals)
@@ -39,9 +39,9 @@ Brand mentions, links, source reputation, topical fit, and first-party evidence 
 
 ---
 
-## 3. The GEO Scoring Framework (5 Dimensions)
+## 3. Five GEO checks
 
-### 3.1 Citability Score (25%)
+### 3.1 Citability
 
 There is no universal passage length for AI citation extraction. Prefer the shortest passage that answers the question completely and keeps its qualifications and sources intact.
 
@@ -65,7 +65,7 @@ There is no universal passage length for AI citation extraction. Prefer the shor
 ```
 Place the direct answer near the heading when that serves the reader. Do not claim an engine will skip a page because an answer crosses a fixed word boundary.
 
-### 3.2 Structural Readability (20%)
+### 3.2 Structural Readability
 
 Compare AI citations with organic results for the actual query set. Overlap can inform a hypothesis, but it does not prove one stable selection rule.
 
@@ -82,7 +82,7 @@ Compare AI citations with organic results for the actual query set. Overlap can 
 - ✅ "Vector databases optimize high-dimensional search." (high information density)
 - **Rule**: Remove filler, preserve needed qualifications, and support material claims.
 
-### 3.3 Multi-Modal Content (15%)
+### 3.3 Multi-Modal Content
 
 Use multi-modal elements when they add evidence, explanation, or utility. Do not promise citation lift from their presence.
 
@@ -93,7 +93,7 @@ Use multi-modal elements when they add evidence, explanation, or utility. Do not
 - Interactive elements (calculators, tools)
 - Data tables (`<table>`) - LLMs parse tables for comparisons
 
-### 3.4 Authority & Brand Signals (20%)
+### 3.4 Authority & Brand Signals
 
 **Strong signals:**
 - Author byline with credentials
@@ -111,9 +111,9 @@ Use multi-modal elements when they add evidence, explanation, or utility. Do not
 - No sources cited
 - No brand presence across platforms
 
-**Brand Entity Association Rule**: If an LLM summarizes your topic without mentioning your brand, you have failed Brand Entity Association.
+A missing mention is one observation. Check whether the brand fits the buyer’s question before drawing conclusions.
 
-### 3.5 Technical Accessibility (20%)
+### 3.5 Technical Accessibility
 
 Crawler rendering capabilities differ and change. Verify whether critical content is present in the fetched or rendered response used by the target system. Server-rendered content is the safest default for broad accessibility.
 
@@ -128,27 +128,9 @@ Crawler rendering capabilities differ and change. Verify whether critical conten
 
 ## 4. AI Crawler Management
 
-Check `robots.txt` for these AI crawlers:
+Review the owner’s policy first. As of December 2026, [OpenAI](https://developers.openai.com/api/docs/bots) separates OAI-SearchBot (search), GPTBot (training) and ChatGPT-User (user requests). [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) distinguishes Claude-SearchBot, ClaudeBot and Claude-User. Check [Google’s current controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) separately. A training restriction alone is no reason to report a search failure. Never relax access without approval.
 
-| Crawler | Owner | Purpose |
-|---------|-------|---------|
-| GPTBot | OpenAI | Model training |
-| OAI-SearchBot | OpenAI | OpenAI search features |
-| ChatGPT-User | OpenAI | ChatGPT real-time browsing |
-| ClaudeBot | Anthropic | Claude web features |
-| PerplexityBot | Perplexity | Perplexity AI search |
-| Google-Extended | Google | Gemini training (NOT Search) |
-| CCBot | Common Crawl | Training data (often blocked) |
-| Bytespider | ByteDance | TikTok/Douyin AI |
-| cohere-ai | Cohere | Cohere models |
-
-**Key distinctions:**
-- Blocking `Google-Extended` prevents Gemini training but does NOT affect Google Search or AI Overviews (those use `Googlebot`)
-- Blocking `GPTBot` prevents training but does NOT prevent ChatGPT from citing via browsing (`ChatGPT-User`)
-
-**Recommendation:** Decide crawler access from current vendor documentation, the site's licensing and privacy posture, and observed access needs. Do not equate training crawler access with search citation eligibility.
-
----
+Where available, report [Google generative AI impressions, clicks and CTR](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) separately from [Bing citation share and intents](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/). Preserve property, surface, dates, filters and reported ranges. A query group cannot establish which individual query led to a page. Keep platform totals, prompt samples and qualified conversions separate.
 
 ## 5. llms.txt Standard
 
@@ -235,7 +217,7 @@ AI engines need a reason to cite *you* and not Wikipedia.
 ### Medium Effort
 1. Create or repair `/llms.txt` when site context and verified adoption justify it
 2. Add author bio with credentials + Wikipedia/LinkedIn links
-3. Ensure server-side rendering for key content
+3. Repair measured content delivery gaps
 4. Build entity presence on Reddit, YouTube
 5. Add comparison tables with data
 6. Implement FAQ sections (structured, not schema for commercial sites)
@@ -252,11 +234,11 @@ AI engines need a reason to cite *you* and not Wikipedia.
 ## 12. Audit Output
 
 Generate GEO analysis with:
-1. **GEO Readiness Score: XX/100** (weighted across 5 dimensions)
-2. **Platform breakdown** (Google AIO, ChatGPT, Perplexity scores)
+1. **Observed gaps** across the five checks, with evidence
+2. **Platform breakdown** with counts, denominators and missing observations
 3. **AI Crawler Access Status** (which crawlers allowed/blocked)
 4. **Machine-Facing Signal Notes** (llms.txt, preference declarations, service discovery, or content negotiation when relevant)
 5. **Brand Mention Analysis** (presence on Wikipedia, Reddit, YouTube, LinkedIn)
 6. **Passage-Level Citability** (self-contained, source-backed passages identified)
 7. **Server-Side Rendering Check** (JavaScript dependency analysis)
-8. **Top 5 Highest-Impact Changes**
+8. **First change worth testing** and the customer outcome it should improve

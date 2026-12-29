@@ -114,25 +114,25 @@ A page can rank at position 1 and never be cited by an AI answer engine. GEO rea
 
 - [ ] Does the page answer the target question early, in a self-contained passage that remains clear when extracted?
 - [ ] Are factual claims specific, attributable, and supported by sources the reader can inspect?
-- [ ] Are AI crawlers (GPTBot, PerplexityBot, ClaudeBot) allowed in `robots.txt`?
+- [ ] Does access match the owner’s policy for search, training and user-directed retrieval?
 - [ ] Is `llms.txt` or another machine-facing hint present and relevant, without treating absence as a universal blocker?
-- [ ] Is critical content server-rendered (not client-only JS)?
+- [ ] Can the target system actually retrieve the critical content?
 
 ### The 5 GEO Dimensions
-1. **Citability** (25%): Self-contained answer passages, specific claims, and inspectable sources.
-2. **Structural Readability** (20%): Clean heading hierarchy, question-based H2/H3, tables, lists.
-3. **Multi-Modal Content** (15%): Images, videos, charts alongside text.
-4. **Authority + Brand Signals** (20%): Entity presence across platforms, `sameAs` schema, expert authorship.
-5. **Technical Accessibility** (20%): AI crawlers do not execute JS. SSR is critical.
+1. **Citability**: Self-contained answer passages, specific claims, and inspectable sources.
+2. **Structural Readability**: Clean heading hierarchy, question-based H2/H3, tables, lists.
+3. **Multi-Modal Content**: Images, videos, charts alongside text.
+4. **Authority + Brand Signals**: Entity presence across platforms, `sameAs` schema, expert authorship.
+5. **Technical Accessibility**: Compare fetched and rendered content before recommending a rendering change.
 
-## 8 Highest-ROI Actions
+## Changes to consider when supported by evidence
 
 1. **Title/H1 alignment with GSC queries**: Use verified query data to check whether the title, heading, and page job match the dominant intent.
 2. **Direct Answer passage**: Answer the primary question early, then add the qualifications and evidence the answer needs.
 3. **Schema eligibility**: Recommend only markup supported for the page type and content shown, using `schema_types_current.md` as the gate.
 4. **Internal link repair**: Add relevant links where they improve discovery, context, or navigation. Do not target a fixed density.
 5. **CWV fix**: Prioritize LCP image (`fetchpriority="high"`, no lazy-load on hero).
-6. **AI crawler access**: Allow GPTBot, PerplexityBot, ClaudeBot in `robots.txt`.
+6. **AI crawler access**: Check the search crawler and delivery logs. Preserve training restrictions.
 7. **Date signal consistency**: Align publish date across URL, JSON-LD, byline, and meta.
 8. **Content Gap Analysis**: Identify keywords where competitors rank but you do not; build targeted cluster pillars.
 
@@ -158,7 +158,7 @@ A page can rank at position 1 and never be cited by an AI answer engine. GEO rea
 **Load on demand. Do not load all references at startup.**
 
 Google Ranking Intelligence:
-- **[NavBoost Signals](references/navboost_signals.md)**: Click signals, CRAPS module, dwell time.
+- **[NavBoost Signals](references/navboost_signals.md)**: Investigate click behavior without assuming ranking weights.
 - **[Site Authority Signals](references/site_authority_signals.md)**: Domain trust, NSR, sandbox, quality stddev.
 - **[Content Quality Signals](references/content_quality_signals.md)**: Page quality, freshness, vocabulary diversity.
 - **[Ranking Architecture](references/ranking_architecture.md)**: CompositeDoc, Ascorer, Twiddlers pipeline.

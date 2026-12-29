@@ -63,10 +63,10 @@ const generateTitle = (data: CityData) => {
 *   **Consolidation**: If "New York" and "NYC" pages exist, choose ONE as canonical to prevent cannibalization.
 
 ### Structured Data (Schema.org)
-Every page MUST have specific JSON-LD injection:
+Use markup only where it accurately describes visible information.
 1.  **BreadcrumbList**: Critical for structure. `Home > Services > [State] > [City]`.
 2.  **Dataset / Table**: If showing data rows.
-3.  **FAQPage**: Generated from unique data (e.g., "How much does a plumber cost in [City]?").
+3.  **FAQPage**: Answer genuine questions. Do not promise Google rich results or AI citations.
 4.  **LocalBusiness**: If displaying a specific entity.
 
 ---

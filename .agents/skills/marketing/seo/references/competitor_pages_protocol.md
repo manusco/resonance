@@ -63,7 +63,7 @@
 
 **Internal linking**: Link between related competitor pages. Link from feature pages to relevant comparisons. Create hub page linking to all competitor content.
 
-**Schema**: Consider FAQ schema for questions like "What is the best alternative to [Competitor]?" (Note: FAQPage rich results now restricted to gov/health - but still useful for AI citation.)
+**FAQPage**: Answer genuine questions. Do not promise Google rich results or AI citations.
 
 ---
 

@@ -86,9 +86,9 @@ Do not deploy invalid JSON. It breaks the parser.
 
 Before implementing any schema type, check `schema_types_current.md` for current status.
 
-**Key changes (2023-2025):**
-- **FAQPage**: Restricted to government and healthcare sites (August 2023). Commercial sites will NOT receive rich results.
-- **HowTo**: Deprecated entirely (September 2023). Remove from all pages.
+**Google search features**
+- **FAQPage**: Answer genuine questions. Do not promise Google rich results or AI citations.
+- **HowTo**: Google retired this rich result. Check other consumers before removing valid markup.
 - **SpecialAnnouncement**: Deprecated (July 2025).
 
 **JS Rendering Warning** (December 2025): Structured data injected via JavaScript may face delayed processing. For time-sensitive markup (Product, Offer, Event), include JSON-LD in the initial server-rendered HTML.

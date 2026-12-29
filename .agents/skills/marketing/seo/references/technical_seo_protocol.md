@@ -27,20 +27,7 @@
 
 ### AI Crawler Management
 
-| Crawler | Company | robots.txt token | Purpose |
-|---------|---------|-------------------|---------|
-| GPTBot | OpenAI | `GPTBot` | Model training |
-| ChatGPT-User | OpenAI | `ChatGPT-User` | Real-time browsing |
-| ClaudeBot | Anthropic | `ClaudeBot` | Model training |
-| PerplexityBot | Perplexity | `PerplexityBot` | Search index + training |
-| Bytespider | ByteDance | `Bytespider` | Model training |
-| Google-Extended | Google | `Google-Extended` | Gemini training (NOT search) |
-| CCBot | Common Crawl | `CCBot` | Open dataset |
-
-**Key distinctions:**
-- Blocking `Google-Extended` prevents Gemini training but does NOT affect Google Search indexing or AI Overviews
-- Blocking `GPTBot` prevents OpenAI training but does NOT prevent ChatGPT from citing via browsing (`ChatGPT-User`)
-- **Recommendation**: Cross-reference `geo_protocol.md` for full AI visibility strategy before blocking
+Check search access, model training and user requests separately against current vendor documentation and the owner’s policy. Verify the returned content and status for the affected page.
 
 ### Experimental Machine-Signal Notes
 
@@ -51,23 +38,6 @@ Machine-facing hints belong in the technical audit only when the site type makes
 - Do not lower a technical SEO score solely because an experimental machine signal is absent.
 - Recommend HTTP Link service discovery for API-first, developer-tooling, or documentation-heavy sites, not as a default for ordinary business pages.
 - Verify header-level signals with direct HTTP or browser request capture. Rendered page content alone cannot prove headers or negotiated content types.
-
-**Example selective blocking:**
-```
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: *
-Allow: /
-```
-
----
 
 ## 2. Indexability
 
