@@ -314,9 +314,7 @@ def build_command_docs(dry_run: bool, consumer: bool = False) -> int:
             ),
             "COMMAND_CATALOG": render_readme_catalog(commands, families, help_items),
             "SKILL_COUNT_SUMMARY": (
-                f"- **{skill_count} domain-tested skills** across {', '.join(domains[:-1])}, and {domains[-1]}. "
-                "Each skill is a structured procedure with prerequisites, a step-by-step algorithm, a Recovery path, "
-                "and a Definition of Done, backed by a deep reference library. Not a prompt. A protocol."
+                f"- **{skill_count} skills** across {', '.join(domains[:-1])}, and {domains[-1]}."
             ),
             "SKILL_DOMAIN_COUNT": (
                 f"{skill_count} skills across {len(domains)} domains, each a self-contained protocol backed by reference docs."

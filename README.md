@@ -1,6 +1,6 @@
 # Resonance
 
-> Operator-grade AI agent skills for builders. A cross-tool skill library and slash-command system for Claude Code, Cursor, Codex, and opencode, covering strategy, design, engineering, marketing, sales, and ops.
+> Open-source skills for running a company with AI agents. Build the product, find customers and decide what to do next.
 
 <div align="center">
     <a href="https://github.com/manusco/resonance/releases/latest"><img src="https://img.shields.io/badge/Resonance-v2.5.48-7025eb?style=for-the-badge&logo=github" alt="Resonance v2.5.48" /></a>
@@ -20,23 +20,46 @@
 
 ---
 
-## What it is
+## Try a real decision
 
-Resonance is an AI agent skill library you drop into any project. It turns a general coding agent into a roster of specialists that follow the same expert protocol every time, on whatever tool you use.
+Resonance gives your agent specialist instructions and shared project memory. Start with a question you would ask a colleague. You can try this example with fictional sales data and no CRM connection.
+
+Open a clone of this repository in an agent that supports project instructions or skills, such as Codex or Claude Code. Paste this request.
+
+```text
+Review this pipeline. Count each deal once. What should I do first?
+Show the confirmed open amount and flag anything that needs checking.
+Use only these rows. Do not write to the CRM or send messages.
+
+deal,account,contact,stage,amount_usd,next_step
+D1,Northwind,Kim,open,4000,Send requested proposal
+D1,Northwind,Jo,open,4000,Send requested proposal
+D2,Alpine,Lee,won,3000,Onboarding
+D3,Harbor,Sam,,2000,Unknown
+```
+
+**Check the answer.** Northwind is one open deal worth $4,000. Prepare its requested proposal for review. Alpine already closed. Harbor’s $2,000 needs a stage before it counts toward open pipeline.
+
+## What you can ask
+
+- **Growth** · “Visits doubled but we got fewer qualified leads. Check the tracking and customer mix before recommending spend.”
+- **Marketing** · “Use our approved price list to draft the offer in English and German. Leave out quotes we no longer have permission to use.”
+- **Search** · “Which pages lost qualified traffic? Show where the export is incomplete and what we can verify.”
+- **Engineering** · “Fix the mobile retry bug. Prove the form keeps my input and creates only one order.”
 
 <!-- RESONANCE-GENERATED:SKILL_COUNT_SUMMARY:START -->
-- **73 domain-tested skills** across design, engineering, finance, leadership, marketing, ops, people, research, sales, software, strategy, and success. Each skill is a structured procedure with prerequisites, a step-by-step algorithm, a Recovery path, and a Definition of Done, backed by a deep reference library. Not a prompt. A protocol.
+- **73 skills** across design, engineering, finance, leadership, marketing, ops, people, research, sales, software, strategy, and success.
 <!-- RESONANCE-GENERATED:SKILL_COUNT_SUMMARY:END -->
 <!-- RESONANCE-GENERATED:COMMAND_COUNT_SUMMARY:START -->
 - **38 slash commands** like `/brief`, `/plan`, `/grill`, `/council`, `/build`, `/debug`, `/design`, `/test`, `/improve`, and `/ship`. Type the command, or describe the job and let the specialist auto-fire.
 <!-- RESONANCE-GENERATED:COMMAND_COUNT_SUMMARY:END -->
-- **Cross-tool by design.** One source compiles to the native format of every major agent tool. The `SKILL.md` / `AGENTS.md` open standard is the shared content; the Forge emits the per-tool command shims and the per-tool context bridge, so the operating standard, the commands, and the project memory all load after a clone in Claude Code, Cursor, Codex, opencode, and Antigravity.
-- **A project memory** (`.resonance/`) that loads at the start of every session and the agent writes back to. It does not forget your architecture, your decisions, or your voice.
-- **Token-efficient.** The shared operating standard is stated once in `AGENTS.md`, not repeated in every skill. Compiled skills are lean, so per-session context stays cheap.
+- **Project memory** keeps decisions, constraints and lessons in your own repository under `.resonance/`. Keep sensitive company material in an approved private location.
 
-You get consistent, high-quality output because the agent runs the same protocol every time, not because you remembered to ask nicely.
+## Get started
 
----
+- **Try the example.** Run `git clone https://github.com/manusco/resonance` and open the resulting folder in your agent. No setup inside your own project is required for the example.
+- **Existing project.** [Preview the installation](#use-it-inside-your-own-project) from the project directory. Review conflicts before applying.
+- **New project.** Create the project and install Resonance there. Then ask your agent to initialize project memory with your goal and constraints. Use `/init` where supported.
 
 ## Works in your tool
 
@@ -48,30 +71,7 @@ You get consistent, high-quality output because the agent runs the same protocol
 | **opencode** | Commands in `.opencode/commands/<cmd>` plus `AGENTS.md` routing | `/plan`, `/ship`, ... |
 | **Antigravity** and other AGENTS.md tools | `AGENTS.md` command map | describe the job |
 
-The command shims are generated from one source (`.forge/commands.json`) by the Forge, which also emits the per-tool **context bridge**: the file each tool loads at session start, pointing it at `AGENTS.md` and the `.resonance/` memory. Claude Code loads `CLAUDE.md`, not `AGENTS.md`, so the Forge writes a root `CLAUDE.md` that imports both; Cursor gets an always-applied `.cursor/rules/resonance.mdc`; Codex, opencode, and Antigravity read `AGENTS.md` natively. Without the bridge the operating standard and memory never reach the model. Adding a new tool is one host-config line.
-
----
-
-## Quickstart (60 seconds)
-
-```bash
-git clone https://github.com/manusco/resonance
-cd resonance
-```
-
-Open the folder in Claude Code, Cursor, Codex, or opencode. The slash commands are already committed, so they work immediately. In your AI chat:
-
-```
-/init          # scaffold this project's memory (.resonance/)
-/plan          # turn an idea into an atomic, approved plan
-/grill         # stress-test the plan or goal contract before code
-/build         # execute it with a TDD loop
-/ship          # release with pre-flight checks
-```
-
-That is the whole setup. No install step, no plugin required.
-
----
+See the [support matrix](docs/SUPPORT_MATRIX.md) for what each integration covers.
 
 ## The command catalog
 
@@ -173,7 +173,7 @@ py "$env:TEMP\resonance-source\resonance_update.py" --source "$env:TEMP\resonanc
 
 The preview command prints a plan. Review it, then copy its full `revision` and `plan_digest` into the apply command. The default installs the complete framework, including Forge and generated host files. `--profile source` and `--profile compiled` remain accepted aliases for old scripts. For an older installation with no ownership manifest, check out its installed Resonance version and pass that checkout as `--source` to the new updater with `--adopt`. Adoption claims only byte-identical released files and changes no framework file. Then use the new version checkout for the dry run and apply. Unowned project bridges such as `AGENTS.md` are preserved and reported; a modified framework file remains a conflict until you review and resolve it. Optional release notices stay disabled until `python3 resonance_update.py notice enable`; they never apply updates.
 
-Then open your AI tool and type `/init`. It writes your project's vision to `.resonance/00_soul.md` and sets up the memory structure.
+In your project, ask “Initialize Resonance project memory and preserve my existing decisions.” Use `/init` where supported.
 
 For architecture, `.resonance/04_systems.md` keeps two explicit layers in one
 place. Its architecture constitution contains the normative principles and
