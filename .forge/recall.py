@@ -24,6 +24,7 @@ import json
 import math
 import os
 import re
+import unicodedata
 import subprocess
 import sys
 from collections import Counter
@@ -40,11 +41,11 @@ except Exception:
     pass
 
 RES = Path(".resonance")
-TOKEN = re.compile(r"[a-z0-9_]+")
+TOKEN = re.compile(r"\w+")
 
 
 def tok(s: str) -> list[str]:
-    return TOKEN.findall(s.lower())
+    return TOKEN.findall(unicodedata.normalize("NFC", s).casefold())
 
 
 def _scan(base: Path, prefix: str) -> list[tuple[str, str]]:

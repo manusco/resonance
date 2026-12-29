@@ -77,7 +77,7 @@ async function main() {
       for (const a of assertions) console.log(`  ${a.found ? "found  " : "MISSING"} ${a.selector}`);
       if (screenshot) console.log(`  screenshot: ${screenshot}`);
     }
-    process.exit(ok ? 0 : 1);
+    process.exitCode = ok ? 0 : 1;
   } finally {
     if (browser) await browser.close();
   }
