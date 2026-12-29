@@ -55,6 +55,8 @@ This skill owns the run spine. It does not replace the SEO specialist, create a 
 7. **Disposition:** Produce the report defined in the evidence contract. Give every scoped property a state: clean, candidate, finding, rejected, fixed, skipped, or incomplete. -> gate: no property disappears silently.
 8. **Close:** Name the owner role, next action, verification method, and next run boundary. Mark later outcome proof as `DONE_PENDING_OUTCOME`; do not create the schedule here.
 
+The validator checks report structure. Before calling a property clean, inspect the complete export for the requested property and dates. Treat missing, stale or truncated coverage as incomplete. Confirm competing pages from observed rows for the same query. Dimension labels alone are insufficient.
+
 ## Recovery
 
 - A required contract field is missing -> stop with `NEEDS_CONTEXT` and name the missing field.

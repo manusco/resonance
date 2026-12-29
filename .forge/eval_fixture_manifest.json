@@ -666,7 +666,7 @@
     ".forge/tests/test_routing_eval.py": "4f29c89dd9f6959fe5f9a3aefaed203c8907728ec538040426e204acdc019e7a",
     ".forge/tests/test_routing_security.py": "28d266b893372743b67e8bb8fb1cf0843ed29170d0f2fb873c93c1966666c4fd",
     ".forge/tests/test_schema_check.py": "e759e6636eb089f5c91d2621b35808d6efc8abdf16ded3f617e4e9ac611d62f8",
-    ".forge/tests/test_search_operating_cycle.py": "e9eef31082c1a69240e33c542b829ed5b8724e203e303ae80c2750689f383d99",
+    ".forge/tests/test_search_operating_cycle.py": "34781ec8b19bf9d8efb6d6c3190193d649e4111bdc1f17a889e538749ba442b6",
     ".forge/tests/test_second_opinion.py": "ee52be9e2bd6a127b25fbe6f7b65c1b3698546cf3a02364c22ed4f4a125fcb64",
     ".forge/tests/test_semantic_contracts.py": "d5ce5899e1abbbac8578029d6e8d155a320a989488646caa26f906538a1297da",
     ".forge/tests/test_skill_graph.py": "abaa48bfd09ee130303d0330bb5b83e4989b0bb326836a7f3e8dd913c78a70b3",

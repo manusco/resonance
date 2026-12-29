@@ -91,6 +91,15 @@ class SearchOperatingCycleTests(unittest.TestCase):
         }
         self.assertEqual(1, self.validate(report))
 
+        finding = report["findings"][0]
+        finding["dimensions"].append("page")
+        self.assertEqual(0, self.validate(report))
+        finding["property_id"] = "other-site"
+        self.assertEqual(1, self.validate(report))
+        finding["property_id"] = "public-site"
+        report["property_outcomes"][0]["state"] = "clean"
+        self.assertEqual(1, self.validate(report))
+
     def test_canonical_report_passes(self):
         report = {
             "document_type": "search_run_report",
@@ -99,6 +108,16 @@ class SearchOperatingCycleTests(unittest.TestCase):
             "findings": [],
         }
         self.assertEqual(0, self.validate(report))
+
+    def test_clean_requires_complete_coverage(self):
+        for state in ("partial", "missing", "stale", "unavailable"):
+            with self.subTest(state=state):
+                report = {"document_type": "search_run_report", "scoped_property_ids": ["site"],
+                          "property_outcomes": [{"property_id": "site", "state": "clean", "evidence_state": state}],
+                          "findings": []}
+                self.assertEqual(1, self.validate(report))
+                report["property_outcomes"][0]["state"] = "incomplete"
+                self.assertEqual(0, self.validate(report))
 
     def test_report_must_cover_each_scoped_property_exactly_once(self):
         report = {

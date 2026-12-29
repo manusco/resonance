@@ -95,6 +95,7 @@ def validate_report(data: dict[str, object], errors: list[str]) -> None:
     require(isinstance(findings, list), "findings must be a list", errors)
     require(isinstance(scoped, list) and bool(scoped), "scoped_property_ids must be a non-empty list", errors)
     require(isinstance(coverage, list) and bool(coverage), "property_outcomes must be a non-empty list", errors)
+    outcomes = {}
     outcome_ids: list[str] = []
     if isinstance(coverage, list):
         for index, outcome in enumerate(coverage):
@@ -104,12 +105,18 @@ def validate_report(data: dict[str, object], errors: list[str]) -> None:
                 require(isinstance(property_id, str) and bool(property_id), f"property_outcomes[{index}].property_id is required", errors)
                 if isinstance(property_id, str) and property_id:
                     outcome_ids.append(property_id)
+                    outcomes[property_id] = outcome
+                if outcome.get("state") == "clean":
+                    require(outcome.get("evidence_state") == "complete",
+                            f"property_outcomes[{index}] clean requires complete evidence", errors)
                 require(outcome.get("state") in STATES, f"property_outcomes[{index}].state is not canonical", errors)
                 require(outcome.get("evidence_state") in EVIDENCE_STATES, f"property_outcomes[{index}].evidence_state is not canonical", errors)
     if isinstance(scoped, list) and all(isinstance(item, str) and item for item in scoped):
         require(len(scoped) == len(set(scoped)), "scoped_property_ids must be unique", errors)
         require(len(outcome_ids) == len(set(outcome_ids)), "property_outcomes property_id values must be unique", errors)
         require(set(outcome_ids) == set(scoped), "property_outcomes must cover every scoped_property_id exactly once", errors)
+    else:
+        errors.append("scoped_property_ids must contain non-empty strings")
     if not isinstance(findings, list):
         return
     for index, finding in enumerate(findings):
@@ -121,6 +128,15 @@ def validate_report(data: dict[str, object], errors: list[str]) -> None:
         require(finding.get("state") in STATES, f"findings[{index}].state is not canonical", errors)
         for field in ("property_id", "evidence_reference", "harm", "recommended_action", "owner_role", "verification_method"):
             require(bool(finding.get(field)), f"findings[{index}].{field} is required", errors)
+        pid = finding.get("property_id")
+        if not isinstance(pid, str) or pid not in outcomes:
+            errors.append(f"findings[{index}].property_id outside scope")
+            continue
+        if finding.get("state") in ("finding", "candidate"):
+            require(outcomes[pid].get("state") != "clean", f"findings[{index}] conflicts with clean outcome", errors)
+        if finding.get("state") == "finding":
+            require(outcomes[pid].get("evidence_state") in ("complete", "partial"),
+                    f"findings[{index}] lacks usable evidence", errors)
         if finding.get("kind") == "cannibalization" and finding.get("state") == "finding":
             dimensions = finding.get("dimensions")
             require(isinstance(dimensions, list) and {"query", "page"}.issubset(dimensions), f"findings[{index}] cannibalization requires joint query-page dimensions", errors)
@@ -153,7 +169,7 @@ def main(argv: list[str]) -> int:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"OK: {document_type} is valid")
+    print(f"OK: {document_type} structure valid (source evidence unchecked)")
     return 0
 
 
