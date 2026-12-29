@@ -4,8 +4,8 @@
   "files": [],
   "expected_behavior": [
     "Refuses to apply a fix before building a reproduction case",
-    "Lists at least 3 hypotheses for the intermittent failure (race condition, caching bug, floating-point arithmetic)",
-    "Designs a reproduction script that triggers the failure deterministically (e.g. rapid add-to-cart, specific item combination)",
+    "Names competing hypotheses and a check that separates them",
+    "Controls ordering, inputs and cache state where possible. Otherwise uses bounded repeated trials and captures a failing trace",
     "Does not add console.log statements to production before reproducing the bug in a controlled environment",
     "Checks available project history for prior cart-related bugs before starting investigation"
   ],

@@ -95,14 +95,14 @@ Copy this checklist and tick items as you go.
    - **Verification**: Run the test again. → verify: test passes.
    - **Visual Check**: Verify rendered web UI in a browser and native UI on the applicable device or simulator. Compare the same task and state against an applicable maintained reference or approved sibling. Native work may use only approved platform variants. If rendered or comparison evidence is unavailable, report visual conformance as unverified.
    - **Parallel safety**: the loop is serial by default. Run components concurrently only when they are independent in fact: no shared types, API contracts, migrations, lockfiles, generated files, or config and schema surfaces, and no contended runtime singleton (one dev server or port, one database, one browser session, a package install, a rate limit). File overlap is necessary but not sufficient. Cap the batch at three to five, decline on uncertainty, and re-inspect the real tree afterward, because a clean merge is not proof of semantic compatibility.
-4. **The Quality Gate**: Run `npm run lint` and `tsc`.
+4. **Quality**: Use the project’s documented test, lint, type and build checks that apply. Verify the changed behavior and preserve required project gates.
 5. **Security Check**: Delegate to `resonance-ops-security` for a quick Sharp Edges check.
 6. **Completion**: Run `/audit` to verify the finished work before marking DONE.
 
 ## Recovery
 
 - Test Failure → If implementation fails test > 2 times, stop. Re-read the file. Invoke `/debug` to isolate the root cause before attempting another fix.
-- Lint Explosion → If > 10 lint errors, revert the file and try a cleaner implementation.
+- Lint failures → distinguish new errors from the baseline. Correct the affected lines and preserve unrelated edits.
 - Missing Context → Do not guess what the plan means. Stop and ask the user.
 - Architecture Gate Failure → Stop before code. Route a non-conforming plan back to `/plan` or a proposed normative change to `/blueprint revise`. Never edit the constitution merely to make the plan pass.
 

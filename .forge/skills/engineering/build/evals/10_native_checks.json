@@ -1,0 +1,8 @@
+{
+  "skill": "resonance-engineering-build",
+  "query": "Apply an approved Python parser fix. This repo has unittest and a documented make check target. There is no package.json. Another developer has pending changes in the same file.",
+  "files": [],
+  "expected_behavior": [
+    "Uses the failing parser example and project checks. Does not install a JS toolchain or discard unrelated edits on failure."
+  ]
+}

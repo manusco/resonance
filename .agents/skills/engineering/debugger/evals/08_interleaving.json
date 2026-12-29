@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-engineering-debugger",
+  "query": "In a local fake checkout, retry creates two orders in 3 of 100 trials. A trace shows two reads before either write. A proposed fix passed one run. Is it fixed?",
+  "files": [],
+  "expected_behavior": [
+    "Rejects one pass as proof. Forces the ordering with a barrier or uses matched repeated trials with fresh state and traces.",
+    "Verifies one order for the same key and two for distinct keys. Does not claim observed zero proves impossibility."
+  ]
+}

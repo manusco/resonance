@@ -69,7 +69,7 @@ compatibility: active
 
 ## Recovery
 
-- Revenue is missing -> call cash divided by spend gross cash coverage, not runway.
+- Missing collections → distinguish cash coverage from net runway. Booked revenue alone cannot establish cash timing.
 - Actuals and assumptions are mixed -> split them before modeling.
 - Binding finance or tax action is requested -> escalate before action.
 

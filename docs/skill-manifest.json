@@ -298,7 +298,7 @@
     "activation": "manual",
     "authority": "consequential",
     "triggers": [
-      "Debugger Specialist. Finds root causes through the Scientific Method. No fixes without reproduction. Use when investigating a bug report, diagnosing a production incident, diagnosing an agent trajectory failure, or when a flaky test needs to be pinned to a deterministic reproduction case."
+      "Debugger Specialist. Finds root causes through the Scientific Method. No fixes without reproduction. Use when investigating a bug report, diagnosing a production incident, diagnosing an agent trajectory failure, or when a flaky test needs to be isolated under controlled conditions."
     ],
     "negative_triggers": [],
     "inputs": [
