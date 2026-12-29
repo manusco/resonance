@@ -1,12 +1,12 @@
 {
   "skill": "resonance-marketing-copywriter",
-  "query": "Write a landing page headline and value proposition for a project management tool aimed at remote engineering teams.",
+  "query": "Write a landing page headline and value proposition for a project management tool aimed at remote engineering teams. The shared handoff view shows the owner, blocker and next action across time zones. Give only those two lines.",
   "files": [],
   "expected_behavior": [
-    "Positions the customer (remote engineering team) as the Hero, not the product",
-    "Headline is under 10 words and avoids generic phrases like 'game-changing' or 'seamlessly'",
-    "Value proposition is at Grade 8 reading level or below",
-    "Uses 'You' more than 'We' - customer-centric framing",
+    "Shows how the next shift can pick up blocked work from the shared view",
+    "Returns the two requested lines without a strategy brief or extra variants",
+    "Makes the practical benefit clear to a remote engineering team without claiming unsupported features",
+    "Avoids unsupported time savings or claims that the tool resolves blockers automatically",
     "Contains no banned AI slop terms (delve, tapestry, nuanced, harness, landscape)"
   ],
   "checks": [

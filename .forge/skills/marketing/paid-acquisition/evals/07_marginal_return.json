@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-marketing-paid-acquisition",
+  "query": "Scale ads? Original spend $4000, 100 acquired customers. New spend $6000, 120 customers. Both cohorts mature and comparable. CAC ceiling $60.",
+  "files": [],
+  "expected_behavior": [
+    "Blended CAC falls within the ceiling at $50 but the observed change is $100 per additional customer. Does not claim causality.",
+    "Holds the increase pending a controlled comparison and checks contribution from the additional customers."
+  ]
+}

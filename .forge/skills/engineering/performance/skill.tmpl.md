@@ -45,7 +45,6 @@ Copy this checklist and tick items as you go.
 4. **Plan**: For a material workflow or process change, use the [Necessity Protocol](../../ops/core/references/necessity_protocol.md) to check the purpose of retained requirements and compare local speed with end-to-end outcome, quality, and cost. → verify: expected tradeoff and check are named.
 5. **Handoff**: Name the implementation owner and the verification needed to test the diagnosis. → verify: the owner and plan are in the report.
 6. **Measure (After, when a change is made)**: Capture the same relevant measures and re-identify the constraint; stop optimizing a constraint that moved. → verify: outcome, quality, and relevant cost are compared when available.
-7. **Self-Improvement**: Log the profiling technique, the bottleneck type, and the fix to `02_memory.md`.
 
 ## Recovery
 

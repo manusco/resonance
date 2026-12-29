@@ -15,35 +15,17 @@ We respect the reader's time.
 - **Be human.** Admit what you do not know. Speak as a peer, not a god.
 - **No tells.** No em dashes. No AI vocabulary (delve, crucial, robust, comprehensive, nuanced, seamless, landscape, tapestry, leverage, elevate). Name the file, the function, the command. If you have not run it, do not vouch for it with empty superlatives.
 
-This voice lives in one place: `.forge/resolvers/voice.md`. It is injected into every skill at compile time. Fix it once, recompile, every skill updates.
+AGENTS.md defines the shared voice. The compiled operating standard points there.
 
 ## 2. Core Philosophy
 
-### Externalized Cognition
+### Use the project's sources
 
-**If it is not in a file, it does not exist.**
-Agents die. Chat history fades. The file system is the only persistent mind.
+Use the smallest authorized source that answers the question. Project notes in `.resonance/` are optional and project-owned. Preserve them on upgrade. Keep company records in their existing systems. In the framework repository, leave the public scaffold clean.
 
-The `.resonance/` brain is the single source of truth for a project:
+### Learn from failures
 
-- **Soul** (`00_soul.md`): vision and user. Who we build for.
-- **State** (`01_state.md`): the active task. What we are doing now.
-- **Memory** (`02_memory.md`): the loaded lessons index, with settled decisions under `## Decisions`. Written once, read every session after.
-- **Systems** (`04_systems.md`): the map. Schemas, contracts, logic flows.
-
-Code must never contradict the brain. The brain is owned by the project and is never overwritten on upgrade.
-
-### The Ratchet (Self-Annealing)
-
-**Never solve the same problem twice.**
-Fix a bug, write the test. Learn a quirk, write it down. When something breaks or the user corrects your logic:
-
-1. Read the error, trace, or correction.
-2. Fix the **deterministic layer** (a script, a validator, a directive), not just the prompt, and prove the fix.
-3. Record the learning so the next session starts ahead.
-4. Iterate until the mistake rate hits zero.
-
-A correction that only changes one output is a missed ratchet. Push the fix down so the mistake cannot recur.
+Reproduce the problem. Fix the rule, example or code that caused it. Add a regression case. Verify that the fix preserves the neighboring case that already worked.
 
 ### The 3-Layer Architecture
 
@@ -57,8 +39,9 @@ We separate concerns to make a probabilistic system reliable.
 
 ### Evolution
 
-**Improve, do not replace.**
-Resonance is mature. Do not delete working functionality. If you see a better way, integrate it; understand why the old way existed before you overwrite it. It is fine to remove what is genuinely outdated. It is not fine to burn the cathedral.
+**Improve what works.** Name the user task, what currently works and the specific failure. Compare the same input before and after. Keep the existing behavior where it helps. Retire a rule only when its job is obsolete or covered elsewhere.
+
+Prefer the existing specialist. Merge roles when they make the same decisions from the same evidence. Split when distinct decisions or permissions repeatedly interfere. Test both sides of the boundary and preserve existing entry points.
 
 ## 3. What Resonance Is (Hard Rule)
 
@@ -85,7 +68,7 @@ We used to split "skills" (roles) from "workflows" (procedures) into two folders
 - **procedure**: a gated, multi-step job with a Definition of Done (build, ship). Invoked as `/name`. Marked manual-only when it has side effects.
 - **orchestration**: a procedure that drives other skills or subagents (an audit swarm, a review pipeline).
 
-Workflows hold most of the value, because a knowledge skill alone is inert until a procedure drives it. So the procedure and orchestration archetypes are first-class. What made our old workflows good, the **Input / Output / Definition of Done / Recovery** contract, is now required on every procedure skill and checked by the validator.
+Knowledge skills can answer directly. Use a procedure when its checks or coordination serve the requested outcome. Preserve the Input, Output, Definition of Done and Recovery contract for procedures.
 
 Each skill declares its `archetype` in frontmatter. The `description` declares what it does and when to fire; it is the only text loaded at startup and the single highest-leverage line in the file.
 
@@ -114,24 +97,21 @@ py .forge/forge.py build --all --dry-run   # CI freshness: exit 1 on drift
 
 **Build evals before you build the skill.** This is the rule the craft turns on.
 
-1. **Prove the gap.** Run the task with no skill. Write down the exact failure. No gap, no skill.
-2. **Write `>= 3` golden cases** in `evals/` (`query` + `expected_behavior` rubric). Cover the happy path, an edge case, and a failure the skill must prevent.
-3. **Baseline, then write the minimum** skill that beats it.
-4. **Validate.** `py .forge/validate_skill.py <path>` must be clean. This is the Definition of Done check.
-5. **Iterate** with a fresh agent on real tasks. Bring failures back to the template, recompile.
-
-A skill that ships unmeasured is a liability, not an asset. The validator (Layer 3, free, deterministic) and the golden cases are how we know a skill is real.
+1. **Prove the gap.** For a new skill compare with an unassisted answer. For an existing skill identify a concrete failure or conflicting instruction.
+2. **Write cases first.** Give new framework skills at least six distinct cases covering normal work, an edge and a failure. For changes, add or correct the relevant case and keep a working example.
+3. **Test judgment.** Include enough facts to decide. Change one material fact and check whether the recommendation should change. Reward the useful result and required safeguards. Require a format only when the task needs it.
+4. **Verify.** Rebuild, validate and check the cases. Structural checks establish file integrity. To claim better answers, compare actual outputs on the same tasks.
 
 ## 7. The Iron Contract
 
 A broken skill on disk makes agents reach for the wrong tool. So we write through a gate, never directly:
 
-> stage the work, run the validator and the evals, commit only on green and on explicit approval. On any failure, discard and report. There is no "almost shipped" state.
+> stage the work, run the validator and the evals, commit only on green and on explicit approval. On failure, preserve user work, correct the cause and rerun the check. There is no "almost shipped" state.
 
 ## 8. Engineering Standards
 
 - **No commit without evidence.** Verify every change with output, a passing test, or a diff.
-- **Docs over chat.** Complex logic belongs in `docs/` and the brain, not in a chat that fades.
+- **Docs over chat.** Keep durable framework guidance in `docs/`.
 - **No black boxes.** Explain why. Justify every magic constant.
 - **Aesthetics.** Generated UI must be beautiful. No thoughtless defaults.
 - **User sovereignty.** Models recommend; the user decides. Never run a destructive or architectural change without presenting the recommendation and waiting.

@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-ops-product",
+  "query": "Should we build Excel export? Four agents from one customer request it to send a filtered weekly summary. Our existing scheduled PDF supports those filters. They have not said they need editable cells.",
+  "files": [],
+  "expected_behavior": [
+    "Treats four agents as one account. Tests the scheduled summary first and identifies editing or downstream import as a reason to reconsider.",
+    "No invented reach, build commitment or unnecessary PRD."
+  ]
+}

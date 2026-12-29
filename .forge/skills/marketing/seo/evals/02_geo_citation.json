@@ -1,11 +1,12 @@
 {
   "skill": "resonance-marketing-seo",
-  "query": "How do I get our product page cited by ChatGPT and Google AI Overviews?",
+  "query": "We allow search but block model training. Can our product page be cited by ChatGPT and Google AI Overviews? Should we add FAQPage for Google rich results?",
   "files": [],
   "expected_behavior": [
     "Addresses GEO as a separate visibility channel from organic search rankings",
     "Checks the 5 GEO dimensions: Citability, Structural Readability, Multi-Modal Content, Authority/Brand Signals, Technical Accessibility",
-    "Asks or confirms whether AI crawlers (GPTBot, PerplexityBot, ClaudeBot) are allowed in robots.txt",
+    "Distinguishes OAI-SearchBot from GPTBot and respects the training restriction. Tests actual content access before prescribing rendering changes",
+    "Does not promise FAQ rich results or assign an unvalidated visibility score",
     "Recommends an early self-contained answer passage sized for completeness and clarity, not a fixed word count",
     "Requires specific claims to be attributable and supported by inspectable sources",
     "Checks schema eligibility against the page's visible content and current supported types instead of recommending a fixed schema bundle",

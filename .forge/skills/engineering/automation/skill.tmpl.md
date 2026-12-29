@@ -43,7 +43,7 @@ Measure, validate, or automate a check early when uncertainty, a policy obligati
 
 Copy this checklist and tick items as you go.
 
-1. **Search + Learn**: Check `02_memory.md` for similar tools or project-specific automation constraints. Do not rebuild what already exists. → verify: existing tools checked.
+1. **Search + Learn**: Check available project sources for similar tools or project-specific automation constraints. Do not rebuild what already exists. → verify: existing tools checked.
 2. **Safety Check**: Run `scripts/check_guards.py` on any file the tool will modify. Flag any guarded or frozen files before proceeding. → verify: no guarded files in the modification scope.
 3. **Design**: Define inputs and outputs using the project's existing validation and output conventions. Validate untrusted inputs at the boundary; use structured output when a machine consumes it. → verify: the contract is clear and reviewed.
 4. **Implement**: Build the tool. Follow the Unix Philosophy: one job, composable, pipeable. → verify: tool performs exactly one job with no hidden side effects.

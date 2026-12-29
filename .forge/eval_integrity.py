@@ -72,6 +72,7 @@ def oracle_files() -> list[Path]:
     files = list((FORGE / "skills").glob("**/evals/*.json"))
     files += list((FORGE / "tests").glob("test_*.py"))
     files += list((FORGE / "orch_evals").glob("*.json"))
+    files += [FORGE / "improve.py"]
     files += list((FORGE / "routing_evals").glob("*.json"))
     files += [FORGE / "run_evals.py", FORGE / "eval_integrity.py", FORGE / "orch_eval.py",
               FORGE / "routing_eval.py"]

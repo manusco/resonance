@@ -43,7 +43,7 @@ The post-sale lifecycle is an ordered system, not a set of separate tickets. Eac
 2. **Onboarding to first value.** Drive the customer to the earliest real win, not through a feature tour. Time-to-value is the number to compress. Every step between signup and first value is a place to lose them. See `references/onboarding_to_value.md`.
 3. **Health scoring.** Once live, score the account on leading indicators tied to their desired outcome, not on logins. The score is a prediction; check that it predicts. See `references/health_scoring.md`.
 4. **Renewal motion.** Start the renewal work early and tier it by risk and ARR. The forecast is evidence, not optimism. See `references/renewal_motion.md`.
-5. **Expansion.** After value is proven, expand off a usage signal. Expansion is the cheapest revenue you will ever add. See `references/expansion_playbooks.md`.
+5. **Expansion.** Confirm the promised outcome and a new need before proposing an upsell. Rising usage can mean repeated failed attempts. Restore the blocked outcome and verify it with the customer first. See `references/expansion_playbooks.md`.
 6. **Churn diagnosis and saves.** When health goes red or a cancel lands, diagnose the root cause before you reach for an offer. See `references/churn_diagnosis_and_saves.md`.
 7. **Voice of customer to product.** Every stage produces signal: onboarding friction, churn reasons, expansion blockers, ticket clusters. Aggregate it, weight it by revenue and frequency, and hand product a prioritized list, not anecdotes. You supply the signal; product owns the roadmap call.
 8. **Support triage and deflection.** Route and deflect the repeatable so the human stays on the proactive work that moves retention. See `references/support_triage_deflection.md`.

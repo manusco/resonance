@@ -95,14 +95,14 @@ Copy this checklist and tick items as you go.
    - **Verification**: Run the test again. → verify: test passes.
    - **Visual Check**: Verify rendered web UI in a browser and native UI on the applicable device or simulator. Compare the same task and state against an applicable maintained reference or approved sibling. Native work may use only approved platform variants. If rendered or comparison evidence is unavailable, report visual conformance as unverified.
    - **Parallel safety**: the loop is serial by default. Run components concurrently only when they are independent in fact: no shared types, API contracts, migrations, lockfiles, generated files, or config and schema surfaces, and no contended runtime singleton (one dev server or port, one database, one browser session, a package install, a rate limit). File overlap is necessary but not sufficient. Cap the batch at three to five, decline on uncertainty, and re-inspect the real tree afterward, because a clean merge is not proof of semantic compatibility.
-4. **The Quality Gate**: Run `npm run lint` and `tsc`.
+4. **Quality**: Use the project’s documented test, lint, type and build checks that apply. Verify the changed behavior and preserve required project gates.
 5. **Security Check**: Delegate to `resonance-ops-security` for a quick Sharp Edges check.
 6. **Completion**: Run `/audit` to verify the finished work before marking DONE.
 
 ## Recovery
 
 - Test Failure → If implementation fails test > 2 times, stop. Re-read the file. Invoke `/debug` to isolate the root cause before attempting another fix.
-- Lint Explosion → If > 10 lint errors, revert the file and try a cleaner implementation.
+- Lint failures → distinguish new errors from the baseline. Correct the affected lines and preserve unrelated edits.
 - Missing Context → Do not guess what the plan means. Stop and ask the user.
 - Architecture Gate Failure → Stop before code. Route a non-conforming plan back to `/plan` or a proposed normative change to `/blueprint revise`. Never edit the constitution merely to make the plan pass.
 
@@ -126,6 +126,6 @@ Before committing, apply the implementation selection ladder in Karpathy Rules a
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

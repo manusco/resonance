@@ -72,16 +72,16 @@ compatibility: active
 3. **People systems:** invoke hiring for role, scorecard, interview loop, or compensation-adjacent hiring decisions.
 4. **Review:** invoke retro for lessons, operating debt, and what must change next cycle.
 5. **Legal or HR boundary:** invoke legal when employment law, termination, discrimination, compensation, equity, or formal discipline may be involved.
-6. **Decision and follow-up:** produce the recommendation, owner, communication plan, and review date. Record durable decisions in the ledger when available.
+6. **Decision and follow-up:** produce the recommendation, owner, communication plan, and review date. Save approved decisions only when authorized, in the existing system.
 
 ## Recovery
 
 - The request affects employment status, compensation, or formal discipline -> escalate before action.
-- Stakeholders are unknown -> ask before drafting a decision.
+- Decision rights are unclear -> draft the recommendation and confirm authority before any commitment.
 - The plan is only vibes -> convert it to owners, dates, and observable outcomes.
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

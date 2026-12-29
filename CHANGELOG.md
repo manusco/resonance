@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.6.0
+
+### Changed
+- **Start with the task.** Specialists use the facts you supply and consult relevant sources you authorize. Ask for a single draft, a decision or a full report. Use `/init` for optional project notes. Existing project files stay in place.
+- **Marketing and growth.** Match copy to the buyer’s objection and verify offers, translations and quote permissions. Separate changes in traffic mix from conversion problems, compare qualified outcomes and check the return on additional ad spend. Identify blocked onboarding steps before sending reminders.
+- **SEO and AI search.** Choose whether to improve, consolidate or create a page based on search intent and existing coverage. Check crawler access against the site owner’s policy. Distinguish brand mentions, citations, recommendations and qualified referrals.
+- **Sales and customer success.** Count each opportunity once, prioritize buyer commitments and separate open-deal age from completed sales cycles. Use comparable win rates for weighted forecasts. Check whether customers achieved their goals before recommending expansion.
+- **Finance and leadership.** Model collections and obligations by date to catch shortfalls within the month. Distinguish cash coverage from runway and service commitments from stretch goals.
+- **Product and engineering.** Check whether an existing workflow solves the customer’s problem before proposing a build. Use project-specific checks and compare controlled trials for intermittent bugs.
+
+### Added
+- **Worked examples.** Try a pipeline review and a conversion decision in the README with sample data.
+- **Regression coverage.** Added cases for buyer priorities, channel mix, payment timing and intermittent failures. Upgrade and rollback tests check that project-owned skills survive both operations.
+
+### Fixed
+- **Startup and recall.** Launchers check for installed skills even without project notes. Project recall handles multilingual text and equivalent Unicode spellings.
+- **Verification.** Search reports flag incomplete or contradictory evidence. Passing traces no longer mask failed campaign or revenue checks. Skill evaluations reject unsupported improvement claims. Browser checks allow cleanup to finish before exit.
+
 ## v2.5.48
 
 The verification and evidence release.

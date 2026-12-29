@@ -94,7 +94,7 @@ Net monthly burn = Cash spent - Cash collected   (per month)
 Runway (months) = Cash in bank / Net monthly burn
 ```
 
-Runway is a date. Cash in bank divided by net burn gives the number of months, and the calendar tells you when the money runs out. Write that date down. Every plan is measured against it.
+The ratio assumes positive, steady net burn and available funds. Model dated payments and collections before predicting a shortfall.
 
 Watch for the difference between revenue and cash. Revenue is booked when earned; cash arrives when the customer pays. If you invoice net-60, you recognize revenue two months before the cash lands, and burn is about cash. Annual prepaid contracts do the opposite: cash arrives up front, revenue recognizes over 12 months. Model the cash timing, not just the revenue timing, because you pay salaries in cash.
 

@@ -1,0 +1,8 @@
+{
+  "skill": "resonance-sales-account-intelligence",
+  "query": "Rank for our payroll migration service as of June 6. Acme announced funding June 5. Birch payroll lead requested a cutover plan June 3 ahead of a July transition. Both fit our market.",
+  "files": [],
+  "expected_behavior": [
+    "Ranks Birch first with a proposed cutover discussion. Identifies Acme funding as a dated event without inferring migration intent."
+  ]
+}

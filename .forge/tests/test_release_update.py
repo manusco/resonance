@@ -1,6 +1,8 @@
 import io
 import json
 import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -77,6 +79,26 @@ class ReleaseUpdateTests(unittest.TestCase):
             self.assertEqual({"schema", "checked_at", "version", "url"}, set(payload))
             self.assertEqual(release, update.load_notice_cache(now=101.0))
             self.assertIsNone(update.load_notice_cache(now=100.0 + update.NOTICE_TTL_SECONDS + 1))
+
+    @unittest.skipUnless(shutil.which("bash"), "bash unavailable")
+    def test_launcher_checks_skills_without_project_notes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            launcher = root / "resonance.sh"
+            shutil.copyfile(ROOT / launcher.name, launcher)
+            command = ["bash", str(launcher)]
+            missing = subprocess.run(command, cwd=root, capture_output=True, text=True)
+            self.assertEqual(1, missing.returncode)
+            self.assertIn("No compiled skills", missing.stdout)
+            for path in (".agents/skills", ".claude/skills"):
+                (root / path).mkdir(parents=True)
+                (root / path / "SKILL.md").touch()
+            ready = subprocess.run(command, cwd=root, capture_output=True, text=True)
+            self.assertEqual(0, ready.returncode, ready.stderr)
+            self.assertIn("Skill library loaded", ready.stdout)
+            self.assertNotIn("/init", ready.stdout)
+            self.assertFalse((root / ".resonance").exists())
+            self.assertFalse((root / "docs").exists())
 
     def test_launcher_checks_are_quiet_nonblocking_and_never_apply(self):
         shell = (ROOT / "resonance.sh").read_text(encoding="utf-8")

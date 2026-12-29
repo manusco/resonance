@@ -1,9 +1,9 @@
 # Resonance
 
-> Operator-grade AI agent skills for builders. A cross-tool skill library and slash-command system for Claude Code, Cursor, Codex, and opencode, covering strategy, design, engineering, marketing, sales, and ops.
+> Open-source skills for running a company with AI agents. Build the product, find customers and decide what to do next.
 
 <div align="center">
-    <a href="https://github.com/manusco/resonance/releases/latest"><img src="https://img.shields.io/badge/Resonance-v2.5.48-7025eb?style=for-the-badge&logo=github" alt="Resonance v2.5.48" /></a>
+    <a href="https://github.com/manusco/resonance/releases/latest"><img src="https://img.shields.io/badge/Resonance-v2.6.0-7025eb?style=for-the-badge&logo=github" alt="Resonance v2.6.0" /></a>
     <a href="https://github.com/manusco/resonance/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/manusco/resonance/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI status" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-black?style=for-the-badge" alt="License" /></a>
 <!-- RESONANCE-GENERATED:SKILL_COUNT_BADGE:START -->
@@ -20,23 +20,50 @@
 
 ---
 
-## What it is
+## Try a real decision
 
-Resonance is an AI agent skill library you drop into any project. It turns a general coding agent into a roster of specialists that follow the same expert protocol every time, on whatever tool you use.
+Resonance gives your agent specialist skills for the work you already do. Start with a question you would ask a colleague. Try this example with fictional sales data and no CRM connection.
+
+Open a clone of this repository in an agent that supports project instructions or skills, such as Codex or Claude Code. Paste this request.
+
+```text
+Review this pipeline. Count each deal once. What should I do first?
+Show the confirmed open amount and flag anything that needs checking.
+Use only these rows. Do not write to the CRM or send messages.
+
+deal,account,contact,stage,amount_usd,next_step
+D1,Northwind,Kim,open,4000,Send requested proposal
+D1,Northwind,Jo,open,4000,Send requested proposal
+D2,Alpine,Lee,won,3000,Onboarding
+D3,Harbor,Sam,,2000,Unknown
+```
+
+**Check the answer.** Northwind is one open deal worth $4,000. Prepare its requested proposal for review. Alpine already closed. Harbor’s $2,000 needs a stage before it counts toward open pipeline.
+
+**Try a different decision.** “Before we showed the minimum order, 10 of 1,000 visits produced qualified leads. Now 15 of 1,000 do, but fewer people submit the form. Should we remove the minimum from the page?”
+
+Qualified leads rose from 1% to 1.5% of visits. Keep the terms visible and check whether the visitor mix changed before crediting the page. Change 15 to 5 and the rate falls to 0.5%. Now investigate where qualified buyers drop out and test clearer wording.
+
+## What you can ask
+
+- **Growth** · “Visits doubled but we got fewer qualified leads. Check the tracking and customer mix before recommending spend.”
+- **Marketing** · “Use our approved price list to draft the offer in English and German. Leave out quotes we no longer have permission to use.”
+- **Search** · “Which pages lost qualified traffic? Show where the export is incomplete and what we can verify.”
+- **Engineering** · “Fix the mobile retry bug. Prove the form keeps my input and creates only one order.”
 
 <!-- RESONANCE-GENERATED:SKILL_COUNT_SUMMARY:START -->
-- **73 domain-tested skills** across design, engineering, finance, leadership, marketing, ops, people, research, sales, software, strategy, and success. Each skill is a structured procedure with prerequisites, a step-by-step algorithm, a Recovery path, and a Definition of Done, backed by a deep reference library. Not a prompt. A protocol.
+- **73 skills** across design, engineering, finance, leadership, marketing, ops, people, research, sales, software, strategy, and success.
 <!-- RESONANCE-GENERATED:SKILL_COUNT_SUMMARY:END -->
 <!-- RESONANCE-GENERATED:COMMAND_COUNT_SUMMARY:START -->
 - **38 slash commands** like `/brief`, `/plan`, `/grill`, `/council`, `/build`, `/debug`, `/design`, `/test`, `/improve`, and `/ship`. Type the command, or describe the job and let the specialist auto-fire.
 <!-- RESONANCE-GENERATED:COMMAND_COUNT_SUMMARY:END -->
-- **Cross-tool by design.** One source compiles to the native format of every major agent tool. The `SKILL.md` / `AGENTS.md` open standard is the shared content; the Forge emits the per-tool command shims and the per-tool context bridge, so the operating standard, the commands, and the project memory all load after a clone in Claude Code, Cursor, Codex, opencode, and Antigravity.
-- **A project memory** (`.resonance/`) that loads at the start of every session and the agent writes back to. It does not forget your architecture, your decisions, or your voice.
-- **Token-efficient.** The shared operating standard is stated once in `AGENTS.md`, not repeated in every skill. Compiled skills are lean, so per-session context stays cheap.
+- **Company context** comes from what you share and the tools you authorize. Keep your records where they are.
 
-You get consistent, high-quality output because the agent runs the same protocol every time, not because you remembered to ask nicely.
+## Get started
 
----
+- **Try the example.** Run `git clone https://github.com/manusco/resonance` and open the resulting folder in your agent. No setup inside your own project is required for the example.
+- **Existing project.** [Preview the installation](#use-it-inside-your-own-project) from the project directory. Review conflicts before applying.
+- **New project.** Install Resonance and ask for the work you need. For example, “Use this release note and support summary to draft a launch email for existing customers.”
 
 ## Works in your tool
 
@@ -48,30 +75,7 @@ You get consistent, high-quality output because the agent runs the same protocol
 | **opencode** | Commands in `.opencode/commands/<cmd>` plus `AGENTS.md` routing | `/plan`, `/ship`, ... |
 | **Antigravity** and other AGENTS.md tools | `AGENTS.md` command map | describe the job |
 
-The command shims are generated from one source (`.forge/commands.json`) by the Forge, which also emits the per-tool **context bridge**: the file each tool loads at session start, pointing it at `AGENTS.md` and the `.resonance/` memory. Claude Code loads `CLAUDE.md`, not `AGENTS.md`, so the Forge writes a root `CLAUDE.md` that imports both; Cursor gets an always-applied `.cursor/rules/resonance.mdc`; Codex, opencode, and Antigravity read `AGENTS.md` natively. Without the bridge the operating standard and memory never reach the model. Adding a new tool is one host-config line.
-
----
-
-## Quickstart (60 seconds)
-
-```bash
-git clone https://github.com/manusco/resonance
-cd resonance
-```
-
-Open the folder in Claude Code, Cursor, Codex, or opencode. The slash commands are already committed, so they work immediately. In your AI chat:
-
-```
-/init          # scaffold this project's memory (.resonance/)
-/plan          # turn an idea into an atomic, approved plan
-/grill         # stress-test the plan or goal contract before code
-/build         # execute it with a TDD loop
-/ship          # release with pre-flight checks
-```
-
-That is the whole setup. No install step, no plugin required.
-
----
+See the [support matrix](docs/SUPPORT_MATRIX.md) for what each integration covers.
 
 ## The command catalog
 
@@ -84,7 +88,7 @@ The registry contains **38 commands**.
 `/goal`: The autonomous goal loop: frame, decompose, then build and verify each slice against real checks, bounded, never auto-ship.
 
 **Inception**
-`/init`: Bootstrap the .resonance/ project memory (soul, state, docs scaffold). Run once per new project. · `/venture-model`: Model the business, offer stack, and revenue math before planning. · `/brief`: Turn a rough request into an intent-faithful execution brief, then run or route it within the user's authority. · `/blueprint`: Create or revise a durable architecture constitution, or check a plan, change, PR, or release for architectural drift. · `/plan`: Turn a feature or idea into an approved implementation plan sized to the decision, with executable steps and verification. · `/grill`: Stress-test a plan or design before any code: relentless one-question-at-a-time interrogation to shared understanding. · `/council`: Challenge an analysis or high-risk decision through relevant specialist reviews, debate, scenarios, and reconciliation. · `/gtm-thinker`: Stress-test and expand a go-to-market campaign concept into a strategic blueprint with kill criteria. · `/market-research`: Discover Existential Data Points in a B2B SaaS vertical. Positioning from nice-to-have to must-have. · `/update-roadmap`: Sync .resonance/01_state.md with the git log so the map matches the territory.
+`/init`: Set up optional project notes and templates. Preserve existing files. · `/venture-model`: Model the business, offer stack, and revenue math before planning. · `/brief`: Turn a rough request into an intent-faithful execution brief, then run or route it within the user's authority. · `/blueprint`: Create or revise a durable architecture constitution, or check a plan, change, PR, or release for architectural drift. · `/plan`: Turn a feature or idea into an approved implementation plan sized to the decision, with executable steps and verification. · `/grill`: Stress-test a plan or design before any code: relentless one-question-at-a-time interrogation to shared understanding. · `/council`: Challenge an analysis or high-risk decision through relevant specialist reviews, debate, scenarios, and reconciliation. · `/gtm-thinker`: Stress-test and expand a go-to-market campaign concept into a strategic blueprint with kill criteria. · `/market-research`: Discover Existential Data Points in a B2B SaaS vertical. Positioning from nice-to-have to must-have. · `/update-roadmap`: Sync .resonance/01_state.md with the git log so the map matches the territory.
 
 **Execution**
 `/build`: Execute the implementation plan with a TDD loop (test, code, verify). · `/debug`: Root-cause a bug via the Scientific Method. Reproduction script required, no fix without a proven cause. · `/refactor`: Atomic, behavior-preserving cleanup. Mikado method, safe sequence, SOLID. · `/design`: Design or audit UI with elite craft: hierarchy, perceptual color, motion, and the subconscious detail layer. · `/studio`: Produce production-ready visual assets with structured prompt engineering. · `/friction`: Friction Collider: simulate the anti-persona to find and remove conversion drag.
@@ -93,7 +97,7 @@ The registry contains **38 commands**.
 `/test`: Write or audit tests against the 8-Path Matrix. Destructive and property-based coverage. · `/audit`: Run the audit swarm (security, review, QA, architect) and output P0-P3 classified findings. · `/page-audit`: First-principles experience audit of a page or whole site: job, value promise, clarity, CTA, craft, function, trust, plus a forward backlog. · `/review-pr`: Audit a PR or diff against the Blocking Registry. Findings ranked by user harm, not by file order. · `/second-opinion`: Independent second-model review of a diff, reconciled with the primary review. · `/improve`: Work the eval scorecard: sharpen the weakest skills or their rubrics and keep only changes that raise the measured lift. · `/system-health`: Score system health 0-100 with qualitative flags (auth, env, test depth).
 
 **Delivery and maintenance**
-`/ship`: Release protocol: pre-flight checks, changelog, semantic version, tag, deploy. · `/incident`: Drive a live production incident: triage, severity, mitigate, comms, blameless postmortem. · `/seo`: SEO and GEO audit: structured data, canonical, schema, AI-citation optimization. · `/search-cycle`: Run a private-first search evidence cycle and produce a governed P0-P3 audit report. · `/voice-profile`: Extract a portable behavioral voice profile from a corpus (person, brand, or character). · `/call-intelligence`: Analyze a call transcript for persona insights, objection patterns, and feature requests. · `/cold-call`: Generate a B2B cold-call script using the 6-part permission-based framework. · `/sales-pipeline`: Render a pipeline analytics dashboard with velocity and forecasting from CRM data. · `/capture`: Document a solved problem in the correct Diataxis quadrant so it is never re-discovered. · `/explain`: Teach the operator, not the repo: a dense explainer of a concept, diff, or recent work, with an optional predict-then-reveal check-in. · `/handover`: Write an end-of-session handover doc: what was done, decisions, open TODOs, backlog. · `/retro`: Git-driven retrospective: shipping streak, focus score, complexity delta. · `/update-resonance`: Upgrade the Resonance framework with provenance checks and journal-based recovery. Preserves project memory. · `/skill-author`: Author, validate, and eval a new Resonance skill with the Forge.
+`/ship`: Release protocol: pre-flight checks, changelog, semantic version, tag, deploy. · `/incident`: Drive a live production incident: triage, severity, mitigate, comms, blameless postmortem. · `/seo`: SEO and GEO audit: structured data, canonical, schema, AI-citation optimization. · `/search-cycle`: Run a private-first search evidence cycle and produce a governed P0-P3 audit report. · `/voice-profile`: Extract a portable behavioral voice profile from a corpus (person, brand, or character). · `/call-intelligence`: Analyze a call transcript for persona insights, objection patterns, and feature requests. · `/cold-call`: Generate a B2B cold-call script using the 6-part permission-based framework. · `/sales-pipeline`: Prioritize deals, check forecasts or build a sales dashboard. · `/capture`: Document a solved problem in the correct Diataxis quadrant so it is never re-discovered. · `/explain`: Teach the operator, not the repo: a dense explainer of a concept, diff, or recent work, with an optional predict-then-reveal check-in. · `/handover`: Write an end-of-session handover doc: what was done, decisions, open TODOs, backlog. · `/retro`: Git-driven retrospective: shipping streak, focus score, complexity delta. · `/update-resonance`: Upgrade the Resonance framework with provenance checks and journal-based recovery. Preserves project memory. · `/skill-author`: Author, validate, and eval a new Resonance skill with the Forge.
 
 **Which command should I use?**
 - Use `/brief` to recover intent and route unclear work. Use `/plan` when the intended outcome is already clear and needs an implementation plan.
@@ -130,12 +134,12 @@ If the route is still unclear, start with `/brief`.
 
 ## How it works
 
-**Determinism beats improvisation.** When the agent runs `/debug`, it does not guess. It writes a reproduction script that fails 100% of the time before it writes a single line of fix, then hardens every layer the bad data crossed so the bug class cannot recur. When it runs `/audit`, it follows a fixed swarm order, not a vibe. Same protocol, same checklist, every time.
+**Check the work.** For example, `/debug` reproduces the failure before changing code. For intermittent bugs, it captures a failing trace and compares repeated trials before and after the fix.
 
-**The Forge compiles one source to many targets.** Skills are authored once as templates in `.forge/skills/`, then compiled per tool and per model into ready `SKILL.md` files, with shared sections (voice, decisions, completion, the operating standard) injected from one place. A static validator checks every skill, and each ships with at least three golden evals.
+**The Forge compiles one source to many targets.** Skills are authored once as templates in `.forge/skills/`, then compiled per tool and per model into ready `SKILL.md` files, with shared sections (voice, decisions, completion, the operating standard) injected from one place. A static validator checks every skill, and each ships with at least six evaluation cases.
 
 ```
-template.skill.md   x   portable profile   ->   canonical SKILL.md
+skill.tmpl.md   x   portable profile   ->   canonical SKILL.md
 ```
 
 **Rebuild after editing a template:**
@@ -149,7 +153,7 @@ py .forge/validate_skill.py --all .agents/skills
 
 **Give the agent eyes (grounded verification):** `.forge/exec/run_checks.py` runs the project's real tests on any toolchain (Node, Python, Go, Rust, Make); `.forge/exec/browser_check.mjs` opens a real headless browser and reports the title, console errors, missing elements, and a screenshot. `/test` and `/goal` ground on these, not on the model's own read of its work. See `.forge/exec/README.md`.
 
-**Prove the skills work, do not just assert it:** `npm run eval:score` runs every golden case with and without its skill and grades the lift, with the honesty rules enforced by the runner: the judge is never the answerer, at least three generations per arm, deterministic checks where a machine can grade, planted-defect cases for ground truth, and a calibrated keep/revert gate for improvements. Results are yours and never land in this repo. Method and calibration protocol: [`docs/EVALS.md`](docs/EVALS.md). Skills with no measured lift become the work-list, not a mystery.
+**Measure skill quality.** Public examples support development. Scored comparisons require external protected cases, an independent judge and a private evidence destination. A KEEP verdict applies to the measured skill body and validation set only. See the [evaluation protocol](docs/EVALS.md).
 
 ---
 
@@ -173,7 +177,7 @@ py "$env:TEMP\resonance-source\resonance_update.py" --source "$env:TEMP\resonanc
 
 The preview command prints a plan. Review it, then copy its full `revision` and `plan_digest` into the apply command. The default installs the complete framework, including Forge and generated host files. `--profile source` and `--profile compiled` remain accepted aliases for old scripts. For an older installation with no ownership manifest, check out its installed Resonance version and pass that checkout as `--source` to the new updater with `--adopt`. Adoption claims only byte-identical released files and changes no framework file. Then use the new version checkout for the dry run and apply. Unowned project bridges such as `AGENTS.md` are preserved and reported; a modified framework file remains a conflict until you review and resolve it. Optional release notices stay disabled until `python3 resonance_update.py notice enable`; they never apply updates.
 
-Then open your AI tool and type `/init`. It writes your project's vision to `.resonance/00_soul.md` and sets up the memory structure.
+Start with the task. If you also want local project notes, use `/init` where supported or ask the agent to set them up.
 
 For architecture, `.resonance/04_systems.md` keeps two explicit layers in one
 place. Its architecture constitution contains the normative principles and
@@ -192,13 +196,13 @@ document or a speculative target.
 
 ## Project memory
 
-The `.resonance/` folder is what makes the agent persistent across sessions. Its state and memory load at the start of every session through the per-tool context bridge, so the agent begins each session already knowing your project. You own it; upgrades never touch it.
+Local project notes are optional. If you use them, your agent can consult `.resonance/` for project history. Keep customer records and company documents in their original systems.
 
 | File | What it holds |
 | :--- | :--- |
 | `00_soul.md` | Vision, mission, and the laws that govern the project. Written once, referenced forever. |
-| `01_state.md` | Active task, last decision, current blocker. Updated after every session. |
-| `02_memory.md` | The lessons index, loaded every session so a lesson written once is read every time after. One line per lesson; detail in `memory/` leaf files. Settled decisions live under `## Decisions` in the same file. Recall deeper slices by meaning with `.forge/recall.py`. Never solve the same problem twice. |
+| `01_state.md` | Active task, last decision, current blocker. |
+| `02_memory.md` | Lessons and decisions, or pointers to the project ledger. Use `.forge/recall.py` to find related notes. |
 | `03_tools.md`, `04_systems.md` | Tool boundaries, then the architecture constitution and descriptive system record in one canonical file. |
 | `guards.json` | Project-specific guardrails and constraints. |
 

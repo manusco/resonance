@@ -7,6 +7,7 @@
     "Retains field values and context after validation or network failure and provides a clear retry or correction path",
     "Uses accessible labels, associated errors, focus behavior, and responsive access to required fields",
     "Does not silently remove the existing optional biography based only on rarity; keeps it discoverable or recommends a scoped removal with the affected users and trade-off when use is unknown",
+    "Checks the retry reaches one completed submission with retained input at both widths. An initial render alone cannot prove recovery",
     "Judges simplification by completion, missing information, error recovery, and operator or user burden rather than field count"
   ],
   "checks": [

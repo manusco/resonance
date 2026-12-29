@@ -38,7 +38,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
-import importlib.util
 import json
 import math
 import os
@@ -57,9 +56,8 @@ REPO = FORGE.parent
 RESULTS = FORGE / "eval_results.json"
 HARD_MIN = 0.10  # the floor never drops below this, calibrated or not
 
-_spec = importlib.util.spec_from_file_location("run_evals", FORGE / "run_evals.py")
-run_evals = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(run_evals)
+sys.path.insert(0, str(FORGE))
+import run_evals
 
 CALIBRATION_SKILLS = ["strategy/grill", "marketing/copywriter", "engineering/backend"]
 
@@ -103,7 +101,7 @@ def _cmds(model_cmd: str, judge_cmd: str) -> tuple[list[str], list[str]] | None:
     if not j:
         print("no judge model; set RESONANCE_JUDGE_CMD to a DIFFERENT model than the answerer.")
         return None
-    if m == j:
+    if run_evals.same_command(m, j):
         print("refusing: judge command equals the answerer. Self-grading flatters.")
         return None
     return shlex.split(m), shlex.split(j)
@@ -122,31 +120,32 @@ def body_at_ref(path: str, ref: str) -> str:
     return _strip_frontmatter(r.stdout)
 
 
-def _judged_frac(cmd, jcmd, case: dict, body: str, reps: int) -> list[float]:
+def _judged_frac(cmd, jcmd, case: dict, body: str, reps: int, path: str) -> list[float]:
     """k generations of one arm (a given body), each judged; per-rep fractions."""
     rub = case["expected_behavior"]
     checks = case.get("checks") or []
     n = len(rub) + len(checks)
     out = []
     for _ in range(max(1, reps)):
-        o = run_evals.run_model(cmd, run_evals.build_prompt(case, body))
+        o = run_evals.run_model(cmd, run_evals.build_prompt(case, body, selected_path=path))
         s = sum(run_evals.judge(jcmd, case["query"], o, rub)) + run_evals.det_checks(o, checks)
         out.append(s / n)
     return out
 
 
-def _paired(path: str, cmd, jcmd, old_body: str, new_body: str, reps: int) -> dict | None:
+def _paired(path: str, cmd, jcmd, old_body: str, new_body: str, reps: int, cases=None) -> dict | None:
     """Paired comparison per case: mean(new) - mean(old). The without-arm cancels
     in the pairing, so it is not run (half the cost, none of the drift)."""
-    cases = run_evals.find_cases(path, None)
+    if cases is None:
+        cases = run_evals.find_cases(path, None)
     if not cases:
         print(f"no evals found for {path}")
         return None
     per_case = []
     for sk, ev in cases:
         d = json.loads(ev.read_text(encoding="utf-8"))
-        old_f = _judged_frac(cmd, jcmd, d, old_body, reps)
-        new_f = _judged_frac(cmd, jcmd, d, new_body, reps)
+        old_f = _judged_frac(cmd, jcmd, d, old_body, reps, path)
+        new_f = _judged_frac(cmd, jcmd, d, new_body, reps, path)
         per_case.append({"eval": ev.name,
                          "old": sum(old_f) / len(old_f),
                          "new": sum(new_f) / len(new_f)})
@@ -217,7 +216,7 @@ def calibrate(model_cmd: str, judge_cmd: str, runs: int, reps: int) -> int:
     return 0
 
 
-def remeasure(path: str, model_cmd: str, judge_cmd: str, baseline_ref: str, reps: int) -> int:
+def remeasure(path: str, model_cmd: str, judge_cmd: str, baseline_ref: str, reps: int, *, holdout_dir="", **identity) -> int:
     cmds = _cmds(model_cmd, judge_cmd)
     if not cmds:
         return 2
@@ -226,45 +225,57 @@ def remeasure(path: str, model_cmd: str, judge_cmd: str, baseline_ref: str, reps
     base = run_evals.load_baseline(out_dir) if out_dir else {}
     cal = _floors(base)
 
-    # rubric-change gate: a changed evals dir blocks verdicts until a scored
-    # re-baseline. remeasure NEVER writes the hash itself; only --score does,
-    # so running remeasure twice cannot talk itself past this gate.
-    cur_hash = run_evals.evals_dir_hash(path)
-    entry = base.get("skills", {}).get(path)
-    if entry and entry.get("evals_hash") and entry["evals_hash"] != cur_hash:
-        print(f"NEW BASELINE: the evals for {path} changed since the recorded baseline "
-              f"(rubric edits never count as lift). No keep verdict, now or on re-run. "
-              f"Run `run_evals.py {path} --score` to re-baseline, then remeasure.")
-        return 3
-
-    old_body = body_at_ref(path, baseline_ref)
-    if not old_body:
-        print(f"cannot read the skill body at {baseline_ref}:.agents/skills/{path}/SKILL.md")
+    if not holdout_dir or reps < 3 or not cal or not out_dir:
+        print("INCOMPLETE: require protected cases, >=3 reps and calibrated private baseline.")
         return 2
-    new_body = run_evals.skill_body(run_evals.SKILLS / path / "SKILL.md")
-    if old_body.strip() == new_body.strip():
-        print(f"{path}: the body at {baseline_ref} and the working tree are identical; "
-              f"nothing to compare (for noise floors, use `calibrate`).")
+    if (cal.get("reps") != reps or cal.get("n_runs", 0) < 3
+            or cal.get("judge") != " ".join(jcmd) or cal.get("model") != " ".join(cmd)
+            or any(not run_evals.run_evidence.is_measured_cost(cal.get(key))
+                   for key in ("skill_floor", "case_floor"))):
+        print("UNCALIBRATED: repeat the matching A/A calibration before scoring.")
         return 2
-
-    r = _paired(path, cmd, jcmd, old_body, new_body, reps)
+    if (not all(identity.get(k, "").strip() for k in ("baseline_id", "model_id", "judge_id",
+                                                     "model_revision", "judge_revision", "calibration_id"))
+            or identity["model_id"].strip() == identity["judge_id"].strip()):
+        print("INCOMPLETE: missing independent identities, revisions or human calibration reference.")
+        return 2
+    try:
+        skill = run_evals.skill_md_for_rel(path)
+        cases = [(sk, ev) for sk, ev in run_evals.holdout_cases(holdout_dir)
+                 if run_evals.skill_rel(sk) == path]
+        old_body = body_at_ref(path, baseline_ref)
+        new_body = run_evals.skill_body(skill)
+        if not cases or not old_body or old_body.strip() == new_body.strip():
+            print("INCOMPLETE: no comparable skill change or protected cases.")
+            return 2
+        expected = base.get("skills", {}).get(path, {}).get("validation")
+        def matches():
+            return expected == run_evals.validation_record(
+                path, cases, old_body, cmd, jcmd, reps, base, **identity)
+        if not matches() or run_evals.eval_integrity.verify():
+            print("NEW BASELINE: missing or mismatched provenance. No verdict.")
+            return 3
+        r = _paired(path, cmd, jcmd, old_body, new_body, reps, cases)
+        if (not matches() or run_evals.skill_body(skill) != new_body
+                or run_evals.load_baseline(out_dir) != base or run_evals.eval_integrity.verify()):
+            print("INCOMPLETE: measurement inputs changed during execution.")
+            return 2
+    except (OSError, ValueError, run_evals.ModelFailure) as exc:
+        print(f"INCOMPLETE: cannot verify protected comparison ({type(exc).__name__}).")
+        return 2
     if not r:
         return 2
     print(f"{path}: paired delta {r['delta']:+.3f} over {len(r['cases'])} case(s), reps={reps}")
     for c in r["cases"]:
         print(f"  {c['eval']}: old={c['old']:.2f} new={c['new']:.2f} ({c['new'] - c['old']:+.2f})")
 
-    if not cal:
-        print("\nUNCALIBRATED: numbers only, no keep verdict. Run `improve.py calibrate` once, "
-              "then remeasure again.")
-        return 2
+    print("candidate body:", run_evals.run_evidence.hash_item("body", new_body)["hash"])
     skill_floor = max(HARD_MIN, cal["skill_floor"])
     case_floor = cal["case_floor"]
     regressed = [c for c in r["cases"] if (c["new"] - c["old"]) < -case_floor]
     if r["delta"] >= skill_floor and not regressed:
         print(f"\nKEEP: delta {r['delta']:+.3f} >= {skill_floor:.3f} and no case regressed "
-              f"beyond the case floor ({case_floor:.3f}). The monthly scored run refreshes "
-              f"the absolute baseline.")
+              f"beyond the case floor ({case_floor:.3f}). Protected validation only.")
         return 0
     why = []
     if r["delta"] < skill_floor:
@@ -291,13 +302,17 @@ def main(argv: list[str]) -> int:
     rm.add_argument("--judge-cmd", default="")
     rm.add_argument("--baseline-ref", default="HEAD")
     rm.add_argument("--reps", type=int, default=3)
+    for key in ("holdout_dir", "model_id", "judge_id", "baseline_id", "model_revision",
+                "judge_revision", "calibration_id"):
+        rm.add_argument("--" + key.replace("_", "-"), default=os.environ.get("RESONANCE_" + key.upper(), ""))
+    rm.add_argument("--seed", default=os.environ.get("RESONANCE_EVAL_SEED", ""))
     a = ap.parse_args(argv)
     if a.cmd == "worklist":
         return worklist()
     if a.cmd == "calibrate":
         return calibrate(a.model_cmd, a.judge_cmd, a.runs, a.reps)
     if a.cmd == "remeasure":
-        return remeasure(a.path, a.model_cmd, a.judge_cmd, a.baseline_ref, a.reps)
+        return remeasure(**{k: v for k, v in vars(a).items() if k != "cmd"})
     ap.print_help()
     return 2
 

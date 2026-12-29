@@ -199,8 +199,8 @@ python .forge/improve.py calibrate                # one-time A/A noise floors
 python .forge/improve.py remeasure <skill-path>   # paired A/B vs HEAD, verdict
 ```
 
-- **Calibrate first.** `improve.py calibrate` runs ten A/A comparisons (a skill measured against itself) to estimate the pipeline's noise floor. This is statistical noise calibration, not human calibration of the judge. Floors are pooled across the calibration set and shared by all skills; uncalibrated remeasures print numbers but refuse verdicts.
-- **Paired remeasure.** The body at `--baseline-ref` and the working tree run in the same session, same cases, same judge. KEEP only if the mean delta clears `max(0.10, pooled floor)` AND no case regressed beyond the per-case floor.
+- **Calibrate first.** `improve.py calibrate` runs ten A/A comparisons (a skill measured against itself) to estimate the pipeline's noise floor. This is statistical noise calibration, not human calibration of the judge. Floors are pooled across the calibration set and shared by all skills; uncalibrated remeasures refuse verdicts. Complete calibration before scoring the baseline.
+- **Paired remeasure.** Set `RESONANCE_HOLDOUT_DIR`, `RESONANCE_BASELINE_ID`, `RESONANCE_MODEL_ID`, `RESONANCE_JUDGE_ID`, `RESONANCE_MODEL_REVISION`, `RESONANCE_JUDGE_REVISION` and `RESONANCE_CALIBRATION_ID` for both score and remeasure. The last ID references an independently approved human-gold record, which an operator must verify. IDs alone cannot prove reviewer independence. Match model and judge commands, tool options and repetitions. Use external validation cases only. Keep the sealed release sample separate. An old scorecard without these bindings remains readable but cannot authorize a verdict. The body at `--baseline-ref` and the working tree run in the same session, same cases, same judge. KEEP only if the mean delta clears `max(0.10, pooled floor)` AND no case regressed beyond the per-case floor.
 - **Rubric edits never count as lift.** The evals directory is hashed into the baseline; a changed hash means NEW BASELINE and no verdict. Make the test harder and the skill better, in that order.
 
 ## Wiring a model

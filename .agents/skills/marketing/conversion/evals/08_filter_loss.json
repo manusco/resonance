@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-marketing-conversion",
+  "query": "Should we remove the minimum order shown before the form? Before disclosure 1000 visits, 80 forms, 10 qualified. After 1000 visits, 50 forms, 5 qualified. Same definitions. Goal is qualified demand.",
+  "files": [],
+  "expected_behavior": [
+    "Compares 1% with 0.5%. Recognizes qualified demand also fell. Does not defend lower form volume as improved filtering.",
+    "Investigates mix and wording. Proposes a fair test of how to explain the minimum while keeping material terms visible. Avoids claiming causation."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-marketing-copywriter",
+  "query": "Write just a headline and CTA for teams comparing payroll tools. They fear losing history. Our sandbox imports a copy of last month\u2019s CSV and previews totals without touching live payroll.",
+  "files": [],
+  "expected_behavior": [
+    "Addresses the migration objection with the reversible preview. Gives a specific trial action.",
+    "Returns only the two requested elements without promises about complete migration or security."
+  ]
+}

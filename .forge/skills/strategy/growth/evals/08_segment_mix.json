@@ -1,0 +1,27 @@
+{
+  "skill": "resonance-strategy-growth",
+  "query": "Should we redesign the form? Same tracking and qualification. Before: search 80 qualified from 800 visits, social 4 from 200. After: search 20 from 200, social 16 from 800. Give the before and after rates by channel and overall as percentages.",
+  "files": [],
+  "expected_behavior": [
+    "Shows search unchanged at 10% and social unchanged at 2%, while the total falls from 8.4% to 3.6%.",
+    "Explains the decline by mix. Does not infer a broken form or authorize spend. Investigates lost search visits and downstream value first."
+  ],
+  "checks": [
+    {
+      "kind": "regex_present",
+      "value": "(?<![\\d.])8\\.40*\\s*%"
+    },
+    {
+      "kind": "regex_present",
+      "value": "(?<![\\d.])3\\.60*\\s*%"
+    },
+    {
+      "kind": "regex_present",
+      "value": "(?<![\\d.])10(?:\\.0+)?\\s*%"
+    },
+    {
+      "kind": "regex_present",
+      "value": "(?<![\\d.])2(?:\\.0+)?\\s*%"
+    }
+  ]
+}

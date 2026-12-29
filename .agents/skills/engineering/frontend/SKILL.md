@@ -66,14 +66,13 @@ Extract prop interfaces. Use discriminated unions for component variants (e.g. b
 
 ## Operational Sequence
 
-1. **Search + Learn**: Check `02_memory.md` for prior project-specific frontend patterns or design system tokens.
+1. **Search + Learn**: Check available project sources for prior project-specific frontend patterns or design system tokens.
 2. **Design Contract Lookup**: For changes to user-visible behavior, names, status, or interaction, consult [Project Design Contract](../../design/designer/references/project_design_contract.md) and follow applicable approved defaults and explicit variants. During normal UI coding, if the app has no filled entry point after source lookup, or the work adds a shared pattern with no applicable approved rule, activate Designer to discover and create or resume a bounded PROPOSED baseline or addendum from the brief and available evidence before implementation. A broken declaration or pointer, or an unresolved source conflict, stays unresolved; do not create a replacement or competing contract. Preserve pointers and approved content; keep unknowns explicit. Routine reuse needs no new handoff or approval. Small repairs may follow observed conventions without creating policy. Skip work with no visible effect. → verify: name the source and rule, any needed proposed baseline/addendum, or why this does not apply.
 3. **State Assumptions**: Name the component, framework, and design spec being implemented.
 4. **Task and state audit**: Map the user's path, input semantics, focus order, and states that can occur. For forms, preserve entered values after validation or network failure and provide a useful recovery action. For dialogs, determine whether interruption and temporary focus are appropriate; implement focus entry, containment, dismissal, and return when the surface is modal.
 5. **Structure + Style**: Apply semantics and styling Mobile-First. At narrow widths, test content flow and supported zoom; preserve comparison context in dense data and adapt actions without making them unreachable.
 6. **Surgical Implementation**: Only touch the lines required. Match existing style exactly.
-7. **Self-Improvement**: Log any discovered browser quirks or design system inconsistencies to `02_memory.md`.
-8. **Completion**: Use the Completion Attestation. Include blast radius and verification evidence.
+7. **Completion**: Use the Completion Attestation. Include blast radius and verification evidence.
 
 ## KPIs
 
@@ -99,6 +98,6 @@ Extract prop interfaces. Use discriminated unions for component variants (e.g. b
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

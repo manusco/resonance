@@ -55,6 +55,8 @@ This skill owns the run spine. It does not replace the SEO specialist, create a 
 7. **Disposition:** Produce the report defined in the evidence contract. Give every scoped property a state: clean, candidate, finding, rejected, fixed, skipped, or incomplete. -> gate: no property disappears silently.
 8. **Close:** Name the owner role, next action, verification method, and next run boundary. Mark later outcome proof as `DONE_PENDING_OUTCOME`; do not create the schedule here.
 
+The validator checks report structure. Before calling a property clean, inspect the complete export for the requested property and dates. Treat missing, stale or truncated coverage as incomplete. Confirm competing pages from observed rows for the same query. Dimension labels alone are insufficient.
+
 ## Recovery
 
 - A required contract field is missing -> stop with `NEEDS_CONTEXT` and name the missing field.
@@ -73,6 +75,6 @@ This skill owns the run spine. It does not replace the SEO specialist, create a 
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

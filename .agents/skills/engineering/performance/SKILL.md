@@ -45,7 +45,6 @@ Copy this checklist and tick items as you go.
 4. **Plan**: For a material workflow or process change, use the [Necessity Protocol](../../ops/core/references/necessity_protocol.md) to check the purpose of retained requirements and compare local speed with end-to-end outcome, quality, and cost. → verify: expected tradeoff and check are named.
 5. **Handoff**: Name the implementation owner and the verification needed to test the diagnosis. → verify: the owner and plan are in the report.
 6. **Measure (After, when a change is made)**: Capture the same relevant measures and re-identify the constraint; stop optimizing a constraint that moved. → verify: outcome, quality, and relevant cost are compared when available.
-7. **Self-Improvement**: Log the profiling technique, the bottleneck type, and the fix to `02_memory.md`.
 
 ## Recovery
 
@@ -95,6 +94,6 @@ O(n^2) loops masquerading as O(n). An ORM that issues one query per item in a li
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

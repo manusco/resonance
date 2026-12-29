@@ -1,4 +1,4 @@
-# resonance.ps1 - System check for Resonance v2.5.48 (Windows)
+# resonance.ps1 - System check for Resonance v2.6.0 (Windows)
 
 # Update notices are opt-in. The check never applies an update and never blocks startup.
 try {
@@ -7,20 +7,10 @@ try {
     # Startup must not fail when the network or Python launcher is unavailable.
 }
 
-Write-Host "🔮 Resonance v2.5.48 - System Check"
+Write-Host "🔮 Resonance v2.6.0 - System Check"
 Write-Host "========================================"
 
-# 1. Check Memory (project brain)
-if (-not (Test-Path ".resonance\01_state.md")) {
-    Write-Host ""
-    Write-Host "🧠 Resonance skills loaded. Project memory not found."
-    Write-Host "👉 Next step: type '/init' in your AI chat to configure this project."
-    Write-Host "   The agent will ask what you're building and scaffold .resonance\ for you."
-    exit 0
-}
-Write-Host "✅ Project memory active (.resonance\)" -ForegroundColor Green
-
-# 2. Check Skills
+# Check Skills
 $skillFiles = Get-ChildItem -Path ".agents\skills" -Filter "SKILL.md" -Recurse -ErrorAction SilentlyContinue
 $skillCount = $skillFiles.Count
 if ($skillCount -eq 0) {
@@ -30,31 +20,13 @@ if ($skillCount -eq 0) {
 }
 Write-Host "✅ Skill library loaded ($skillCount skills active)" -ForegroundColor Green
 
-# 3. Ensure docs structure exists
-if (-not (Test-Path "docs")) {
-    New-Item -ItemType Directory -Force -Path "docs\prd", "docs\architecture", "docs\features", "docs\rfcs" | Out-Null
-    Write-Host "   Created docs\ directory structure."
-}
-Write-Host "✅ Docs structure ready" -ForegroundColor Green
-
-Write-Host ""
-Write-Host "📖 Soul (Vision):"
-Get-Content -Path ".resonance\00_soul.md" -TotalCount 5
-Write-Host "..."
-Write-Host ""
-Write-Host "📊 State (Current task):"
-Get-Content -Path ".resonance\01_state.md" -TotalCount 10
-Write-Host "..."
-Write-Host ""
-Write-Host "========================================"
-Write-Host "System online. Ready." -ForegroundColor Green
-Write-Host ""
-
-# 4. Verify slash commands are generated for this clone
+# Verify slash commands are generated for this clone
 $cmdFiles = Get-ChildItem -Path ".claude\skills" -Filter "SKILL.md" -Recurse -ErrorAction SilentlyContinue
 if ($cmdFiles.Count -eq 0) {
     Write-Host "⚙️  Generating slash commands (first run)..."
-    py .forge\forge.py commands --host all 2>&1 | Out-Null
+    if (-not (Get-Command py -ErrorAction SilentlyContinue)) { exit 1 }
+    py .forge\forge.py commands --host all | Out-Null
+    if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 Write-Host "Slash commands ready in Claude Code, Cursor, Codex, and opencode."
 Write-Host "Try: /plan  /grill  /build  /debug  /design  /test  /review-pr  /ship"

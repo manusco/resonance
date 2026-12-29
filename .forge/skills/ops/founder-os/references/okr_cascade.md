@@ -52,11 +52,7 @@ Because the target lives in the ledger, the weekly business review reads the gap
 
 ## 4. The Sandbagging Trap
 
-The failure that quietly kills an OKR system: setting a target you have already hit, or one you are certain to hit. A key result you are confident of is not a key result. It is a status report written in advance.
-
-Sandbagging happens because a missed number feels like failure, so people set numbers they cannot miss. The fix is to separate the goal from the grade. A healthy stretch key result lands somewhere around 70 percent in a good quarter. Hitting 100 percent on every key result is not excellence; it is evidence the targets were too low and the company left growth on the table.
-
-Refuse to set a key result at or below a level the company has already reached. "500 signups this quarter" when last quarter did 520 is not a goal, it is a floor with a bow on it. Push the number until the owner is genuinely unsure they will hit it, then write that number down.
+A commitment such as an availability floor needs full compliance. A recovery goal may restore a previous level. For growth, compare with the baseline under similar conditions. After 520 signups, 500 is a floor unless the audience, constraints or qualification criteria changed. Consider whether activation better measures the intended result. Judge ambition separately from delivery.
 
 ## 5. Outcomes, Not Tasks
 
@@ -75,7 +71,7 @@ Ship dates and launches still belong on the roadmap; they are just not key resul
 
 ## 7. The Reset Cadence
 
-OKRs reset on a fixed quarterly rhythm, not when someone remembers. The reset is a real session: grade last quarter's key results from their final `met-` readings, write one line of why each landed where it did, then set the next quarter's cascade. The grading is not a performance review; it calibrates how well the company sets targets. A team that keeps hitting 100 percent is sandbagging; a team stuck near 30 percent is either dreaming or blocked, and the review names which.
+OKRs reset on a fixed quarterly rhythm, not when someone remembers. The reset is a real session: grade last quarter's key results from their final `met-` readings, write one line of why each landed where it did, then set the next quarter's cascade. The grading is not a performance review; it calibrates how well the company sets targets. Check whether repeated misses reflect blocked work or unrealistic targets.
 
 Mid-quarter, the cascade is stable. Chasing a new objective in week six because a competitor shipped something is how a company ends the quarter having moved nothing. Log the new idea as a `dec-` candidate for next quarter and hold the line.
 

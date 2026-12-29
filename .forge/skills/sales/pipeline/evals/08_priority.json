@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-sales-pipeline",
+  "query": "Who needs attention first? Today is June 4. A: $85k, three friendly demos, rep set June 30 close, no buyer timeline or budget. B: $12k, procurement asked for a security summary by June 5 for their June 6 review. No external actions.",
+  "files": [],
+  "expected_behavior": [
+    "Prioritizes preparing B\u2019s requested summary against its buyer deadline without sending.",
+    "Requalifies A on decision process and timing before committing it. Separates activity from buying evidence."
+  ]
+}

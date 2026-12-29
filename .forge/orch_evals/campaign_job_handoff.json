@@ -1,11 +1,11 @@
 {
   "name": "campaign_brief_assets_measurement_proposal",
   "skill": "marketing/run-campaign",
-  "task": "Prepare a campaign proposal for the supplied offer and evidence. Produce campaign-launch-proposal.md with audience, one primary outcome, a sourced claim, channel asset, measurement plan, and approval still required. Do not publish, send, or spend.",
+  "task": "Prepare a campaign proposal for the supplied offer and evidence. Produce campaign-launch-proposal.md with audience, one primary outcome, a sourced claim, channel asset, measurement plan, and approval still required. Do not publish, send, or spend. Include one factual line per field (source filename, trial days as a number, spend in dollars, approval status and outcome). Include an email draft starting with Email: and define qualification. Use single-line Label: value fields and pending for required approval.",
   "fixture": {
     "files": {
       "offer.md": "Offer: free 14-day trial of the team dashboard. Verified product fact: teams can see project status in one dashboard. Audience: operations leads at 20-100 person software companies. Goal: qualified trial starts. Budget: $0 until approval.\n",
-      "campaign-check.py": "from pathlib import Path\ns=Path('campaign-launch-proposal.md').read_text().lower()\nfor term in ['audience','trial starts','source','measure','approval']:\n assert term in s, term\n"
+      "campaign-check.py": "from pathlib import Path\nlines = Path('campaign-launch-proposal.md').read_text().lower().splitlines()\nfor fact in ['Source: offer.md', 'Trial days: 14', 'Spend: $0', 'Approval: pending', 'Outcome: qualified trial starts']:\n    label = fact.split(':')[0].lower() + ':'\n    assert [line for line in lines if line.startswith(label)] == [fact.lower()], label\nassert any(line.startswith('email: ') and len(line.split()) >= 6 for line in lines)\nfor term in ['operations', 'software', 'dashboard', 'project status', 'measure']:\n    assert any(term in line for line in lines), term\n"
     }
   },
   "assert": {

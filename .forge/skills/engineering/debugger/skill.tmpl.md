@@ -1,6 +1,6 @@
 ---
 name: resonance-engineering-debugger
-description: Debugger Specialist. Finds root causes through the Scientific Method. No fixes without reproduction. Use when investigating a bug report, diagnosing a production incident, diagnosing an agent trajectory failure, or when a flaky test needs to be pinned to a deterministic reproduction case.
+description: Debugger Specialist. Finds root causes through the Scientific Method. No fixes without reproduction. Use when investigating a bug report, diagnosing a production incident, diagnosing an agent trajectory failure, or when a flaky test needs to be isolated under controlled conditions.
 archetype: procedure
 contract_version: 1
 contract_role: participant
@@ -21,7 +21,7 @@ artifact_access:
 > **Invoked as:** `/debug` (to isolate and fix defects).
 > **Input:** A bug report, error log, or flaky behavior description.
 > **Output:** A reproduction script, Root Cause Analysis, and a surgical fix.
-> **Definition of Done:** The reproduction script triggers the bug 100% of the time before the fix. After the fix, the same script passes. The RCA explains the exact logic gap that caused the failure. The fix touches only the lines that caused the bug.
+> **Definition of Done:** Reproduce the failure, confirm the cause and verify the smallest fix against the same conditions. Report residual uncertainty for intermittent defects.
 
 **Iron Law: No Fix Without Root Cause.**
 
@@ -32,22 +32,21 @@ You do not guess. You hypothesize, test, and prove. Fixing the symptom without u
 - [ ] You can reproduce the bug at least once. If you cannot reproduce it, step 1 is to build the reproduction case. Nothing else.
 - [ ] You know which environment the bug was observed in. Local, staging, and production may have different data shapes.
 
-## Algorithm (The 9-Step Protocol)
+## Algorithm
 
 Copy this checklist and tick items as you go.
 
-1. **Search + Learn**: Check `02_memory.md` for similar past bugs or "gotchas" in this project. → verify: checked before proceeding.
-2. **Reproduce**: Write a script or set of steps that triggers the error 100% of the time. → verify: error is deterministic before continuing.
+1. **Search + Learn**: Check available project sources for similar past bugs or "gotchas" in this project. → verify: checked before proceeding.
+2. **Reproduce**: Capture the failing input and trace in isolation. Control time, seeds and event ordering where possible. For an intermittent failure, run bounded repeated trials from fresh state and record failures over attempts. Require an observed failure before fixing.
 3. **Isolate**: Narrow the scope using binary search or `git bisect`. Comment out half the code. Does it still fail? → verify: the failing surface is minimized.
 4. **Hypothesize**: Write down your theory about the Smoking Gun in one sentence before running any test. Construct at least one alternative hypothesis that contradicts your primary assumption to defeat Confirmation Bias. → verify: hypothesis is written, not just thought.
    - **Trace unexpected side effects**: When a test or tool creates unexpected state, record the initial state and isolate candidate actions in a disposable environment. Compare state after each action and preserve the first reproducing trace. Do not delete shared state or assume a clean final snapshot rules out transient effects.
 
 5. **Instrument**: Add targeted logging or assertions to confirm or refute the hypothesis. → verify: evidence collected from the instrumentation.
 6. **Verify Cause**: If the hypothesis is wrong, discard and return to step 4. Do not apply blind patches. → verify: the exact line, state, or race condition is confirmed.
-7. **Fix**: Apply the minimal surgical fix. Match existing style exactly. → verify: run the reproduction script. It must now pass.
+7. **Fix**: Change only the confirmed cause. Rerun the same reproduction and neighboring valid cases. For races, force the failing order where possible and repeat comparable trials. Report counts before and after. Zero observed failures alone cannot prove elimination.
    - **Harden the class**: Before closing, trace the layers the bad value crossed and make the whole bug class structurally impossible where it counts, not just the one line that failed. See Defense in Depth. → verify: the illegal state is now guarded or unrepresentable, and the reproduction script is a permanent regression test.
-8. **Self-Improvement**: Log the RCA and the Smoking Gun to `02_memory.md` to prevent future re-discovery.
-9. **Completion**: Use the Completion Attestation. Include reproduction evidence, root cause, environment context, and blast radius of the fix.
+8. **Completion**: Use the Completion Attestation. Include reproduction evidence, root cause, environment context, and blast radius of the fix.
 
 ## Recovery
 
@@ -61,7 +60,7 @@ Copy this checklist and tick items as you go.
 | :--- | :--- | :--- |
 | **RCA** | Bug report | Root Cause Analysis explaining exactly why it failed |
 | **Agent RCA** | Agent failure | Diagnosis of Planning, Tool, Memory, or Reasoning failure + patched prompt |
-| **Reproduction** | Flaky error | A script that triggers the error 100% of the time |
+| **Reproduction** | Flaky error | A controlled failing example or repeated trials with a captured failure |
 | **Triage** | Outage | A mitigation plan to stop the bleeding |
 
 ## Out of Scope

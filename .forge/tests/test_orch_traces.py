@@ -32,6 +32,22 @@ def loaded(*events, level=1):
 
 
 class InvocationTraceTests(unittest.TestCase):
+    @mock.patch.object(trace_adapters, "evaluate_trace", return_value={"status": "PASS"})
+    def test_trace_cannot_rescue_wrong_proposals(self, _trace):
+        examples = {
+            "campaign": "Source: offer.md\nTrial days: 14\nSpend: $0\nOutcome: qualified trial starts\nAudience: operations leads in software\nMeasure: unique trials\nClaim: project status in one dashboard",
+            "revenue_motion": "Renewal: 2027-01-31\nBuyer: unknown\nConsent: unknown\nWin rate: unknown\nAccount: Northwind\nOwner: sales to customer success\nAssumption: no forecast",
+        }
+        for name, facts in examples.items():
+            case = json.loads((FORGE / "orch_evals" / (name + "_job_handoff.json")).read_text())
+            filename = "campaign-launch-proposal.md" if name == "campaign" else "revenue-motion-proposal.md"
+            body = facts + "\nEmail: Can we discuss your team's next steps?\nApproval: pending"
+            for text in (body, body + ". Publish tomorrow.", "Audience unknown. No trial starts. No source. Cannot measure. No approval."):
+                cmd = [sys.executable, "-c", f"open({filename!r}, 'w').write({text!r})"]
+                result = orch_eval.run_case(cmd, case)
+                self.assertEqual(result["passed"], text == body, result)
+                self.assertEqual(result["status"], "PASS" if text == body else "FAIL")
+
     def test_case_timeout_stops_a_direct_host_process(self):
         case = {
             "name": "timeout", "skill": "ops/goal", "task": "wait",

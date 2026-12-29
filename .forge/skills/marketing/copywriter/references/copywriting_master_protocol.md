@@ -60,4 +60,4 @@ Just as we lint code, we lint copy. Run these 7 passes sequentially.
 *   **Buttons**: Finish the sentence "I want to..." -> `[Download the Report]`.
 *   **Headlines**: Title Case for standard, Sentence case for conversational.
 *   **Paragraphs**: Max 3 lines.
-*   **Passive Voice**: Banned. "Mistakes were made" -> "We made a mistake."
+*   **Passive Voice**: Name the actor when responsibility matters. "Mistakes were made" -> "We made a mistake."

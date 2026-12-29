@@ -337,6 +337,7 @@ def run_case(agent_cmd: list[str], c: dict, timeout: int = 900,
             ok = (not pats or bool(hit)) and not miss
             detail = f"matched {hit or 'n/a'}" + (f", missing {miss}" if miss else "")
 
+        assertion_ok = ok
         trace_result = None
         if "trace_assert" in c:
             run_id = c["trace_assert"].get("run_id", c["name"])
@@ -359,7 +360,7 @@ def run_case(agent_cmd: list[str], c: dict, timeout: int = 900,
                 ok = False
                 detail += f"; trace {trace_result['status']}: {trace_result['detail']}"
         return {"name": c["name"], "passed": ok,
-                "status": "PASS" if ok else (trace_result or {}).get("status", "FAIL"),
+                "status": (trace_result or {}).get("status", "PASS") if assertion_ok else "FAIL",
                 "detail": detail, "trace": trace_result}
     finally:
         shutil.rmtree(work, ignore_errors=True)

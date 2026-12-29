@@ -65,14 +65,13 @@ Every business rule, mapping, and transformation exists in exactly one place. Wh
 
 ## Operational Sequence
 
-1. **Search + Learn**: Check `02_memory.md` for prior architectural constraints.
+1. **Search + Learn**: Check available project sources for prior architectural constraints.
 2. **Surgical Audit**: Trace relevant data paths and failure cases for the boundary being changed.
 3. **Data-Truth Audit**: When business rules or data ownership are in scope, trace their callers and identify duplicated sources of truth and drift risk.
 4. **Failure Map**: Record material failure and recovery modes for the affected boundary.
 5. **C4 Visualization**: Draw Context + Container diagrams when the decision changes system topology; otherwise record the affected boundary in the decision artifact.
 6. **ADR**: Record choices that change a durable contract, boundary, or material operating cost, with their blast-radius impact.
-7. **Self-Improvement**: Log architectural discoveries to `02_memory.md`.
-8. **Completion**: Use the Completion Attestation.
+7. **Completion**: Use the Completion Attestation.
 
 ## KPIs
 
@@ -97,6 +96,6 @@ Every business rule, mapping, and transformation exists in exactly one place. Wh
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

@@ -8,9 +8,9 @@ Resonance is an open skill library. If you work in a domain and know what good l
 
 **Add a missing protocol.** If a reference document is thin or missing, write it. Put it in the right `references/` folder.
 
-**Build a new skill.** Use the `resonance-ops-skill-author` skill to author it correctly. Every new skill needs:
+**Build a new skill.** Use the `resonance-ops-skill-author` skill to author it correctly. Every new framework skill needs:
 - A template in `.forge/skills/<domain>/<name>/skill.tmpl.md`
-- At least 3 evals in `.forge/skills/<domain>/<name>/evals/`
+- At least 6 distinct evals in `.forge/skills/<domain>/<name>/evals/`
 - A clean run of `py .forge/validate_skill.py` with 0 errors
 
 For reproducible bugs, use the bug report form. For a skill that does not meet its documented behavior, use the skill field report. Ask usage questions in GitHub Discussions. For security issues, follow [SECURITY.md](SECURITY.md) and report them privately. Maintainers should also follow [MAINTAINING.md](MAINTAINING.md).

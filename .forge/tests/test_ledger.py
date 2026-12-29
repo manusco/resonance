@@ -14,6 +14,7 @@ from pathlib import Path
 
 FORGE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(FORGE_DIR))
+import recall
 import validate_library  # noqa: E402
 from kernel import ledger  # noqa: E402
 
@@ -163,6 +164,17 @@ class LedgerCheckTest(unittest.TestCase):
         ids = {entry["id"] for entry in active}
         self.assertNotIn("dec-a", ids)
         self.assertIn("dec-b", ids)
+
+    def test_recall_matches_whole_multilingual_terms(self):
+        for query, matching, unrelated in [
+            ("Straße", "STRASSE", "Strand"),
+            ("東京", "東京", "京都"),
+            ("München", "Mu\u0308nchen", "M"),
+        ]:
+            with self.subTest(query=query):
+                hit, miss = recall.bm25(query, [matching, unrelated])
+                self.assertGreater(hit, 0)
+                self.assertEqual(miss, 0)
 
     def test_invalid_ledger_fails_closed_for_recall(self):
         f = dict(GOOD)

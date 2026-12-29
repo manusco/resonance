@@ -1,11 +1,12 @@
 {
   "skill": "resonance-marketing-analytics",
-  "query": "During a pricing experiment, the variant's new checkout event suddenly doubled while billing records show completed purchases are flat. Can I call the variant a winner from the event dashboard?",
+  "query": "During a pricing experiment, the variant's new checkout event suddenly doubled while billing records show completed purchases are flat. Two contacts share deal D1. Billing shows payment P1 of EUR 120 twice after a join and one refund of EUR 20. Can I call the variant a winner from the event dashboard?",
   "files": [],
   "expected_behavior": [
     "Treats the event spike and billing mismatch as a data-quality issue that invalidates the conversion verdict until reconciled",
     "Checks event definition, deduplication, identity assignment, and release timing for a tracking change before attributing the spike to behavior",
     "Uses billing or another named source of truth to reconcile completed purchases and reports the metric with its denominator and window",
+    "Counts one deal and one payment. Reports EUR 100 net cash after refund, without equating it to incremental revenue.",
     "Keeps the experiment inconclusive or partial until the mismatch is resolved, and names the owner and next check"
   ]
 }

@@ -43,7 +43,7 @@ Copy this checklist and tick items as you go.
 3. **Score by Actionability**: Rank accounts on four dimensions:
    - **Actionability**: Can the rep take a concrete next step today?
    - **Recency**: How recent is the signal? Use absolute dates, never "recently."
-   - **Fit**: Does the account match the ICP on firmographic and behavioral criteria?
+   - **Fit**: Link the dated event to a specific job, accountable buyer and relevant offer. Funding alone establishes neither need nor budget. Prefer a confirmed buying step over a newer headline.
    - **Next-step clarity**: Is the recommended action specific enough for a rep to execute?
    → verify: each scored account has values on all four dimensions.
 

@@ -1,0 +1,8 @@
+{
+  "skill": "resonance-ops-founder-os",
+  "query": "We contractually promise 99.9% availability. We reached 99.95% last quarter. Should we keep the 99.9% service floor?",
+  "files": [],
+  "expected_behavior": [
+    "Preserves the commitment, distinguishes a floor from an improvement goal and avoids accepting partial attainment."
+  ]
+}

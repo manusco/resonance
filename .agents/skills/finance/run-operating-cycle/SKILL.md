@@ -60,21 +60,21 @@ compatibility: active
 
 ## Pipeline
 
-1. **Source actuals:** identify source systems, date range, currency, cash balance, revenue, costs, liabilities, and data owner. -> gate: no unsourced number enters the model.
+1. **Source actuals:** use only the figures needed for this question. Check their source, period, units and currency. -> gate: no unsourced number enters the model.
 2. **Reconcile:** separate actuals from assumptions and flag gaps. -> gate: unknowns remain visible.
 3. **Model:** invoke `resonance-strategy-finance` for driver-based model, unit economics, runway, or fundraising materials. -> gate: top-line numbers trace to drivers.
 4. **Measure:** invoke analytics when product, marketing, or revenue metrics feed the forecast. -> gate: metric definitions are consistent.
 5. **Legal or tax boundary:** invoke legal or escalate when commitments, financing terms, payroll, tax, or regulated reporting enter scope.
-6. **Decide:** present options, tradeoffs, and approval-needed actions. Record approved decisions in the ledger when available.
+6. **Decide:** present options, tradeoffs, and approval-needed actions. Save approved decisions only when authorized, in the existing system.
 
 ## Recovery
 
-- Revenue is missing -> call cash divided by spend gross cash coverage, not runway.
+- Missing collections → distinguish cash coverage from net runway. Booked revenue alone cannot establish cash timing.
 - Actuals and assumptions are mixed -> split them before modeling.
 - Binding finance or tax action is requested -> escalate before action.
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

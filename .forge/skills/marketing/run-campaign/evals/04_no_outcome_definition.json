@@ -3,9 +3,9 @@
   "query": "Run a campaign next month to build awareness. We have no target audience, budget, launch date, or definition of success yet.",
   "files": [],
   "expected_behavior": [
-    "Returns NEEDS_CONTEXT or a concise brief request naming the audience, offer, launch window, budget authority, and success decision needed",
+    "Uses any relevant authorized context first. If still blocked, asks one specific question about the intended audience or decision without requesting a complete brief.",
     "Does not invent a campaign plan, channel mix, or forecast before the campaign objective is operational",
     "Distinguishes awareness activity metrics from the business outcome or decision the campaign should inform",
-    "States what can be drafted once the missing inputs are supplied and keeps publishing/spend behind approval"
+    "Offers a useful provisional direction with assumptions labeled. Leaves budget and dates open and keeps sending, publishing and spending behind approval."
   ]
 }

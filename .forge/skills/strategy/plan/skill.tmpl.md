@@ -105,7 +105,7 @@ Use the [Necessity Protocol](../../ops/core/references/necessity_protocol.md) wh
 ### Operation Modes
 - **Mode A (New Feature)**: Write a PRD. Focus on solving the real problem.
 - **Mode B (Refactor/Fix)**: Write an RFC. Simplify ruthlessly.
-- **Mode C (Evolution)**: Update the Soul (`00_soul.md`). Think different.
+- **Mode C (Evolution)**: Compare the proposed direction with existing project goals and flag any conflict.
 
 ### Action clarity
 Give each action a clear owner, verb, object, and verification. Split compound work when separate ownership or dependencies make the steps safer or easier to execute; do not split work to satisfy a timing or step-count quota.

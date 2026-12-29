@@ -45,8 +45,10 @@ A model is not a forecast. It is a set of assumptions made explicit so you can a
 ### Driver-Based Modeling
 Never hardcode revenue. Build it from the inputs that move it: customers times price, or traffic times conversion times order value. Change a driver, watch the output move. A model whose top line is a typed-in number teaches you nothing.
 
-### Runway Is a Countdown, Not a Metric
-Runway is cash on hand divided by net monthly burn, where net burn is cash out minus cash in for the period. If revenue is missing, call the result gross cash coverage, not runway. Runway is a date on the calendar. You raise, cut, or hit profitability before that date. Everything else is negotiable; that date is not. Plan to close a raise with 6 or more months of runway left, because raising from a position of desperation costs you the terms.
+### Cash timing
+Use available cash divided by stable positive monthly net burn as an estimate. Net burn is payments less collections. Without receipts data, label cash divided by spend gross coverage. Flat or growing balances imply no depletion at that rate.
+
+For a commitment, compare dated balances with and without it. Include fully loaded payments, seasonal swings and one-off obligations. Stress a late collection from a large customer. Flag the first shortfall or reserve breach even if month end looks healthy. Separate the immediate decision from longer-term affordability.
 
 ### Unit Economics Before Scale
 A business with broken unit economics gets worse as it grows, not better. Compute contribution margin per customer before you spend a dollar acquiring more of them. Scaling a negative contribution margin is setting money on fire faster.
@@ -66,7 +68,7 @@ Cumulative signups, total registered users, gross bookings with no cost attached
 ## KPIs
 
 - **Traceability**: Every revenue and cost line decomposes into named drivers with stated assumptions.
-- **Solvency**: Runway is known to the month and the raise closes before it ends.
+- **Solvency**: Show the first projected shortfall under each supported scenario or state what is missing.
 
 > ⚠️ **Failure Condition**: A hockey-stick projection with no driver underneath the curve, unit economics reported as a single blended LTV:CAC with no payback or churn, or a raise with no named milestone it funds.
 
@@ -81,6 +83,6 @@ Cumulative signups, total registered users, gross bookings with no cost attached
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

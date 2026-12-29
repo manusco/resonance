@@ -262,7 +262,12 @@ class UpdateTests(unittest.TestCase):
         )
         generated.write_text("demo v2", encoding="utf-8")
         self.commit(source)
-        update.apply(source, target, "9.9.9", "compiled")
+        transaction = update.apply(source, target, "9.9.9", "compiled")
+        installed = target / generated.relative_to(source)
+        self.assertEqual("demo v2", installed.read_text(encoding="utf-8"))
+        self.assertEqual("private", private.read_text(encoding="utf-8"))
+        update.rollback(transaction)
+        self.assertEqual("demo v1", installed.read_text(encoding="utf-8"))
         self.assertEqual("private", private.read_text(encoding="utf-8"))
 
     def test_compiled_apply_rejects_stale_private_lock_in_target(self):

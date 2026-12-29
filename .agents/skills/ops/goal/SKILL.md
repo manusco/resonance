@@ -102,7 +102,7 @@ Copy this checklist and tick items as you go.
    - **Verify with grounded signals only**: `/test` runs the real tests (`.forge/exec/run_checks.py`) and a real browser (`.forge/exec/browser_check.mjs`); run the validators; `/audit` the diff. The done-signal is executed, never "this should work". See done_conditions.
    - **Check the bound:** `loop_state.py check <slice> advanced|progress|failed`. Obey the directive: CONTINUE, or STOP_SLICE / STOP_STUCK / STOP_CAP (then re-plan the slice once, or stop and escalate). Never override a STOP.
    - **Attach evidence:** when a criterion is proven, write an `EvidenceReceipt` and run `loop_state.py evidence <receipt>`. Stale contract or plan hashes are rejected. Overrides require an approval receipt.
-   - **Record** any real decision as a one-line entry under `## Decisions` in `.resonance/02_memory.md`.
+   - **On resume**, compare current decisions, changed files, dependencies and environment with the last passing check. Reuse only results whose scope still matches. Rerun affected checks when safe and authorized, otherwise mark them unverified and stop before the final gate and `achieve`. Record decisions through the project memory rules.
    Run multiple slices without pausing. Pause only at the checkpoints below. → verify: each slice ends verified or the loop stopped on a bound.
 7. **Final gate.** When the goal DoD verifies, run `/second-opinion --mode diff` on the whole change. For a high-risk approved contract or plan, run `/second-opinion --mode decision` once on that artifact before the loop starts. → verify: independent review was run and reconciled, or the manual prompt was answered and reconciled.
 8. **Propose ship, never auto-ship.** Run `loop_state.py achieve`; it fails unless every acceptance criterion has accepted evidence. Present the result and evidence and ask for approval to `/ship`. Clear the loop (`loop_state.py done`) only after achievement. → verify: shipped only after explicit approval and completed history is retained.
@@ -142,6 +142,6 @@ See checkpoint_protocol for how to present a checkpoint.
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.

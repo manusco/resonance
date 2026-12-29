@@ -18,28 +18,24 @@ artifact_access:
 
 > **Role:** resonance-sales
 > **Input:** Deal data via CSV paste, HubSpot API records, or Salesforce Opportunity queries.
-> **Output:** A structured Sales Pipeline Report and Interactive React Dashboard.
-> **Definition of Done:** The output dashboard evaluates total/weighted pipeline values, stage breakdowns, stuck deals, quarterly forecasts, rep rankings, and sales velocity metrics. Free of AI slop and em dashes. Passed the validator.
+> **Output:** A decision, report or interactive dashboard to match the request.
+> **Definition of Done:** Reconcile the figures to unique opportunities, surface material risks and deliver the requested analysis or working dashboard.
 
-## Prerequisites (fail fast)
+## Prerequisites
 
-- [ ] A deal dataset containing Deal Name, Stage, Amount, Close Date, and Owner is provided.
-- [ ] You have observed stage-to-close rates by cohort. If not, mark the forecast unweighted or assumption-based.
+Use the fields needed for this question. An open total needs identifiable deals, stage, amount and currency. Dates support forecasts and owners support rep comparisons. Missing fields limit only the affected calculation.
 
 ## Algorithm
 
-Copy this checklist and tick items as you go.
-
-1. **Ingest and Validate**: Parse raw CSV or CRM data, normalize fields, and flag overdue dates or unassigned owners. → verify: data warnings are displayed at top of the report.
-2. **Overview & Stage Calculations**: Compute total pipeline, weighted pipeline, deal counts, average deal sizes, and value percentages per sales stage. → verify: weighted values are mathematically calculated (amount x probability).
-3. **Isolate Stuck Deals**: Detect stuck deals based on overdue close dates, inactive stages, or prolonged discovery phases. → verify: recommended actions are mapped to the deal's specific stage.
-4. **Build the Forecast**: Group deals into monthly, next-month, and quarterly buckets based on close dates. → verify: top 5 high-value deals are highlighted in the forecast summary.
-5. **Interactive Dashboard**: Output an interactive React-based dashboard displaying tabs for Overview, Stages, At-Risk, Forecast, Reps, and Velocity. → verify: contains horizontal and vertical charts showing sales metrics.
+1. **Reconcile.** Count each deal ID once across contacts. Flag conflicting records or ambiguous duplicates. Separate open, closed and unknown stages. Keep currencies separate without an agreed conversion basis.
+2. **Prioritize.** Weigh buyer-confirmed deadlines, consequences of delay and the action that can advance the deal. Distinguish requests from unsolicited proposals, meetings from progress and a contact from a decision maker. Requalify unsupported close dates before committing revenue. For a narrow request, return only the answer, evidence, uncertainty and next action.
+3. **Analyze when requested.** Show counts, totals, averages and stage shares. Flag overdue, inactive and unassigned deals. Separate overdue dates from this month, next month and quarterly forecasts. Show the largest exposures. Weight amounts using observed stage-to-close rates from comparable cohorts.
+4. **Dashboard requests.** Build the interactive React dashboard with Overview, Stages, At-Risk, Forecast, Reps and Velocity views where supported. Verify charts against totals, show data warnings and fold a single rep into Overview.
 
 ## Recovery
 
-- Close dates are missing across dataset → skip the Forecast tab and calculate velocity using creation-to-present metrics.
-- Probability values are missing → do not pretend a weighted forecast is measured. Use observed cohort conversion if available; otherwise show an unweighted forecast and a clearly labeled assumption scenario.
+- Missing expected close dates limit dated forecasts. Report elapsed days since creation as open age. Use completed comparable deals for cycle length. Estimate sales velocity as qualified deal count × mean value × win rate divided by mean cycle days. Use matching populations and units.
+- Missing comparable win rates limit weighting. For dated deals show an unweighted forecast. Keep supplied assumptions in a separate scenario. Never inflate odds or hide material risks.
 - Tried to compile the dashboard 3 times but dataset mapping fails → stop, emit the structured long-form markdown report, and escalate.
 
 ## Reference Library
@@ -48,6 +44,6 @@ Copy this checklist and tick items as you go.
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory; when `.resonance/ledger/` exists it is the system of record for decisions, lessons, metrics, customers, and experiments, while `02_memory.md` keeps `[lib]` notes and pointers).
+Follow AGENTS.md for voice, approvals, verification and completion. Use the supplied facts first. Check only relevant authorized sources, then ask only for a missing fact that changes the result. Keep records in their existing systems. Project setup is optional.
 
 > **Execution note:** Use the host's native file, search, shell, browser, and delegation tools. Follow the procedure and verify material claims with evidence. Keep internal reasoning private and report decisions, actions, and results clearly.
