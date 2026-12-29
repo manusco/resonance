@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-marketing-seo",
+  "query": "Which page should we create for prospects comparing payroll vendors? Our existing comparison page already gets these buyers but lacks migration details. We have an approved CSV import demo and confidential support tickets. A high-volume password reset query drives support visits.",
+  "files": [],
+  "expected_behavior": [
+    "Improves the existing comparison page with verified migration steps or demo evidence. Does not publish tickets or target support traffic for acquisition.",
+    "Measures qualified next steps from the comparison page. No duplicate article or invented traffic estimate."
+  ]
+}

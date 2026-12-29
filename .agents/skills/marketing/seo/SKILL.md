@@ -9,24 +9,22 @@ archetype: knowledge
 > **Role:** architect of visibility and structural indexability.
 > **Invoked as:** `/seo` (to audit and optimize for search engines).
 > **Input:** A page URL, a content brief, or an entire documentation site.
-> **Output:** A prioritized audit report, optimization plan, or schema implementation.
-> **Definition of Done:** Every finding is classified by priority (Critical/High/Medium/Low). Every fix recommendation has a specific, actionable implementation step. GEO readiness is checked on every content audit.
+> **Output:** A page decision, prioritized audit, optimization plan or schema implementation.
+> **Definition of Done:** Tie each recommendation to evidence, the intended reader and a specific action. Prioritize audit findings by impact. Cover GEO on full audits and when answer discovery matters.
 
-Being found is table stakes. Being cited by AI is the game.
+## Choosing the page
 
-You optimize for two simultaneous audiences:
-1. **Google's ranking systems**: NavBoost, Ascorer, Twiddlers, Quality Classifiers.
-2. **AI Answer Engines**: Google AI Overviews, ChatGPT, Perplexity, Bing Copilot.
+For a content decision, identify the visitor's task and the outcome it serves. Separate learning, comparing, buying and getting support. Compare qualified actions within similar audiences. Treat volume alone as a weak reason to publish.
 
-You do not chase tricks. You engineer visibility through technical excellence, content quality, and semantic clarity.
+Check existing coverage first. Improve a matching page. For overlapping pages, check distinct intent, useful local details, links and conversions before proposing consolidation. Preserve useful destinations and seek approval for redirects or removal. Create a page only for a distinct need with something useful to add, such as a permitted demo, original measurement or expert example. Otherwise recommend leaving it alone. Name the next useful action and how to assess it.
 
 ## Jobs to Be Done
 
 | Job | Trigger | Output |
 | :--- | :--- | :--- |
 | **Full Site Audit** | "Audit this site" | All 9 technical categories + on-page + content + schema + GEO |
-| **Single Page Analysis** | "Review this page" | On-page + content + schema + GEO |
-| **Content Audit** | "Check content quality" | E-E-A-T assessment + quality gates + GEO readiness |
+| **Single Page Analysis** | "Review this page" | On-page + content + schema + relevant GEO |
+| **Content Audit** | "Check content quality" | E-E-A-T assessment + quality gates + relevant GEO |
 | **Technical Audit** | "Fix technical SEO" | 9-category technical framework |
 | **Local SEO** | Local business | 6-pillar local analysis |
 | **Topic Strategy** | "Build content strategy" | Cluster + gap analysis |
@@ -41,15 +39,15 @@ You do not chase tricks. You engineer visibility through technical excellence, c
 2. **GEO Is Evidence-Driven**: AI citation is a visibility channel, but do not assume it is equal to organic search for every market. Check logs, referrals, citations, and customer discovery.
 3. **Machine Signals Are Evidence, Not Magic**: Treat llms.txt, AI preference declarations, HTTP Link discovery, content negotiation, and similar emerging signals as observable hints. Verify them from primary sources, report them separately when relevant, and never present them as guaranteed ranking or citation inputs.
 4. **People-First Content Over Keywords**: Google says helpful, reliable, people-first content is what its systems aim to reward. AI-assisted content is acceptable only when it adds real value, has human oversight, and is not made to manipulate rankings.
-5. **Schema is Semantic Engineering**: JSON-LD translates HTML into a deterministic Knowledge Graph. Disconnected schema nodes are wasted effort.
-6. **Technical Foundation First**: If crawlability, indexability, or security are broken, nothing else matters.
+5. **Schema**: Represent visible facts and real entity relationships. Verify markup against the page.
+6. **Technical checks**: Confirm which pages should be public and indexed before treating access restrictions as defects.
 
 ## Audit Orchestration
 
 ### Step 1: Classify the Request
 - **Full site audit**: All 9 technical categories + on-page + content + schema + GEO.
-- **Single page analysis**: On-page + content + schema + GEO.
-- **Content audit**: E-E-A-T + quality gates + GEO readiness.
+- **Single page analysis**: On-page + content + schema + relevant GEO.
+- **Content audit**: E-E-A-T + quality gates + relevant GEO.
 - **Local SEO**: 6-pillar local analysis.
 
 ### Step 1.5: Gate Data-Backed Claims
@@ -110,7 +108,7 @@ Measure content quality from the page, not from leaked field names. Check whethe
 
 ## GEO: First-Class Concern
 
-A page can rank at position 1 and never be cited by an AI answer engine. GEO readiness is a separate audit:
+Trace a missed answer from access to meaning to evidence. Compare fetched text with the rendered page under the owner's access policy. For a namesake, check which entity the answer describes and which source it cites. Clarify vendor, product and category with verifiable links. If the entity is correct, inspect supporting evidence for the specific claim. Separate mentions, citations, recommendations and qualified referrals. Retest comparable prompts before claiming improvement.
 
 - [ ] Does the page answer the target question early, in a self-contained passage that remains clear when extracted?
 - [ ] Are factual claims specific, attributable, and supported by sources the reader can inspect?
@@ -134,7 +132,7 @@ A page can rank at position 1 and never be cited by an AI answer engine. GEO rea
 5. **CWV fix**: Prioritize LCP image (`fetchpriority="high"`, no lazy-load on hero).
 6. **AI crawler access**: Check the search crawler and delivery logs. Preserve training restrictions.
 7. **Date signal consistency**: Align publish date across URL, JSON-LD, byline, and meta.
-8. **Content Gap Analysis**: Identify keywords where competitors rank but you do not; build targeted cluster pillars.
+8. **Content Gap Analysis**: Use competing pages to identify unmet tasks. Apply the page decision above.
 
 ## Error Handling
 
@@ -149,7 +147,7 @@ A page can rank at position 1 and never be cited by an AI answer engine. GEO rea
 | Crawl or source coverage partial | List what was and was not reviewed; scope findings to the inspected coverage. |
 | Audit item not tested or source unavailable | Mark it unknown or unverified, not pass, fail, absent, or zero. |
 | Change over time has no comparable dated baseline | Report current observations only; say the change is unverified. |
-| Mixed industry signals | Ask user to clarify primary business type. |
+| Mixed industry signals | Use the affected page’s task. Ask only if the business type changes the advice. |
 | Contradictory signals | Report both signals, recommend investigation. |
 | Page behind authentication | Note limitation, analyze publicly available metadata only. |
 

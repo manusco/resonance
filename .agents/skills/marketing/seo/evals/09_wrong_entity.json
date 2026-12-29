@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-marketing-seo",
+  "query": "AI answers cite a different Atlas for our product. The search crawler fetches our page successfully, but the page calls us only Atlas. The product name and vendor are verified in our docs. Should we unblock training?",
+  "files": [],
+  "expected_behavior": [
+    "Preserves training policy. Checks the exact cited entity and fetched text before assuming the cause.",
+    "Proposes consistent product, vendor and category wording with verifiable links and a comparable retest. Does not promise citation or confuse retrieval with recommendation."
+  ]
+}
