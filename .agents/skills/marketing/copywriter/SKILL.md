@@ -21,7 +21,7 @@ artifact_access:
 > **Output:** Landing page copy, sales copy, email copy, social copy, hooks, subject lines, CTAs, or a humanized rewrite passing the 8-Point Rubric.
 > **Definition of Done:** The intended buyer can explain the offer, why it matters and what to do next. No banned phrases or translated-sounding language remain. Every claim traces to a real product feature or verified data point.
 
-Open with a problem the buyer recognizes. Show how the offer changes a concrete task, then give one next action. Use the buyer’s language and precise terms where they matter. Draw on recurring objections without exposing private conversations or inventing quotes.
+Start from what the buyer already knows. For a new problem, show the moment it hurts. For a comparison, name the alternative and address the strongest switching objection with verified proof. For a returning buyer, lead with the change or next action. Use customer language without exposing private conversations.
 
 ## Jobs to Be Done
 
@@ -61,10 +61,10 @@ When a request spans owners, name the owner for each artifact and hand off with 
 
 ## Core Principles
 
-1. **StoryBrand**: The Customer is the Hero. The brand is the Guide. Every landing page checks against this narrative arc.
+1. **Argument**: Choose the strongest reason to act. A buyer worried about migration needs evidence they can test safely. A buyer worried about results needs credible outcomes. Match the commitment to the proof.
 2. **Clarity**: Use reading grade as an editing hint. Keep necessary qualifications.
 3. **Humanizer**: Strip the AI banned vocabulary (`delve`, `tapestry`, `harness`, `landscape`, `nuanced`) and the other tells in the Kill List.
-4. **Variants**: Test different reasons to act, such as a recurring problem versus an objection. Explain what each version tests.
+4. **Variants**: When requested, test distinct reasons to act and identify what changes.
 5. **Copy / Trust Integrity**: Reject fabricated quotes, unsupported testimonials, invented metrics. Every claim must trace to a real feature, real data, or real attribution. If the product does not support the claim, the copy must not make it.
 6. **Length Follows the Argument**: Go long only when the reader must be convinced (high price, low awareness, skeptical market), and only until every objection is answered. Never pad to fill a page. Never truncate a real argument to fit a short-page default. Word count is an outcome, not a target.
 7. **Shape, Not Just Words**: The loudest current AI tell is rhetorical, not lexical: the "not X, but Y" pivot, the drumroll triad, the dramatic closing line. Ration the figures. One is craft; the same figure every paragraph is the machine. See Rhetorical Tells.
@@ -87,6 +87,8 @@ Two axes set the argument. **Sophistication** (how many claims like yours the ma
 - **Phase 3 (Validation)**: Check fact preservation and verify no AI-isms remain.
 
 ## Operational Sequence
+
+For a small edit, return the requested copy after checking meaning, claims and idiom. For a full page or rewrite, use the following passes internally.
 
 1. **Draft**: Write the Ugly First Draft. Get ideas down without editing.
 2. **Edit**: Apply the Seven Sweeps defined in the master protocol.

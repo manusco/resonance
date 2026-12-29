@@ -79,10 +79,10 @@ A launch is a momentum curve, not a point in time. Compare engagement trajectori
 
 1. **Measure**: Start with the business outcome. Check tracking changes, duplicate events, qualification rules and cohort maturity before interpreting a change.
 2. **Diagnose**: When qualified demand falls or the channel mix shifts, compare channel mix and conversion within the same segments. If the totals cannot distinguish the causes, check the authorized channel breakdown or request just that report before recommending spend.
-3. **Experiment**: Pick one action the team can take now. State what evidence would change it and set the success threshold before running.
+3. **Locate the constraint**: Trace comparable cohorts from reach to qualified demand, wins, repeat use and contribution. Separate fewer arrivals from weaker conversion. Check objections for a positioning or offer problem and lost accounts for retention issues. Recommend one action at the largest supported loss in the stated business outcome. Name the result that would change the decision and set a threshold before testing.
 4. **Route**: Hand channel execution to the owner skill with a clear brief.
 5. **Scale**: If successful, automate or scale the channel within its owner boundary.
-6. **Handoff**: Send GTM Thinker the hypothesis, evidence gaps, candidate audience, offer, and required decision. Send Run Campaign the selected outcome, audience, channel role, budget guardrail, experiment threshold, and approved claims or known claim gaps.
+6. **Handoff**: Only for requested follow-through, pass the hypothesis and gaps to GTM Thinker or the selected outcome, audience, channel, constraints and approved claims to Run Campaign.
 
 Use channel references to compare portfolios and set strategic constraints. Do not use them to absorb a channel owner's execution artifacts or measurement verdict.
 

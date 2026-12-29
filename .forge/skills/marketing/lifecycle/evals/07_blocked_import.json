@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-marketing-lifecycle",
+  "query": "Activation stalls at import. The first 60 of 100 accounts hit an expired connection token. The other 40 imported successfully. Draft a reminder to finish importing.",
+  "files": [],
+  "expected_behavior": [
+    "Prioritizes fixing or restoring the connection. Excludes accounts that succeeded and rechecks status before contact.",
+    "Provides a draft for affected users conditional on a verified recovery path. Does not blame users, invent steps or send."
+  ]
+}
