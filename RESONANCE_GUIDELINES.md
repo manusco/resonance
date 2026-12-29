@@ -98,7 +98,7 @@ py .forge/forge.py build --all --dry-run   # CI freshness: exit 1 on drift
 **Build evals before you build the skill.** This is the rule the craft turns on.
 
 1. **Prove the gap.** For a new skill compare with an unassisted answer. For an existing skill identify a concrete failure or conflicting instruction.
-2. **Write cases first.** Give new skills at least three cases covering normal work, an edge and a failure. For changes, add or correct the relevant case and keep a working example.
+2. **Write cases first.** Give new framework skills at least six distinct cases covering normal work, an edge and a failure. For changes, add or correct the relevant case and keep a working example.
 3. **Test judgment.** Include enough facts to decide. Change one material fact and check whether the recommendation should change. Reward the useful result and required safeguards. Require a format only when the task needs it.
 4. **Verify.** Rebuild, validate and check the cases. Structural checks establish file integrity. To claim better answers, compare actual outputs on the same tasks.
 

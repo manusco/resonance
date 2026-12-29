@@ -29,13 +29,13 @@ Use the fields needed for this question. An open total needs identifiable deals,
 
 1. **Reconcile.** Count each deal ID once across contacts. Flag conflicting records or ambiguous duplicates. Separate open, closed and unknown stages. Keep currencies separate without an agreed conversion basis.
 2. **Prioritize.** Weigh buyer-confirmed deadlines, consequences of delay and the action that can advance the deal. Distinguish requests from unsolicited proposals, meetings from progress and a contact from a decision maker. Requalify unsupported close dates before committing revenue. For a narrow request, return only the answer, evidence, uncertainty and next action.
-3. **Analyze when requested.** Show counts, totals, averages and stage shares. Flag overdue, inactive and unassigned deals. Separate overdue dates from this month, next month and quarterly forecasts. Show the largest exposures. Weight each amount by a comparable observed win rate.
+3. **Analyze when requested.** Show counts, totals, averages and stage shares. Flag overdue, inactive and unassigned deals. Separate overdue dates from this month, next month and quarterly forecasts. Show the largest exposures. Weight amounts using observed stage-to-close rates from comparable cohorts.
 4. **Dashboard requests.** Build the interactive React dashboard with Overview, Stages, At-Risk, Forecast, Reps and Velocity views where supported. Verify charts against totals, show data warnings and fold a single rep into Overview.
 
 ## Recovery
 
 - Missing expected close dates limit dated forecasts. Report elapsed days since creation as open age. Use completed comparable deals for cycle length. Estimate sales velocity as qualified deal count × mean value × win rate divided by mean cycle days. Use matching populations and units.
-- Missing comparable win rates limit weighting. Show unweighted amounts. Keep supplied assumptions in a separate scenario. Never inflate odds or hide material risks.
+- Missing comparable win rates limit weighting. For dated deals show an unweighted forecast. Keep supplied assumptions in a separate scenario. Never inflate odds or hide material risks.
 - Tried to compile the dashboard 3 times but dataset mapping fails → stop, emit the structured long-form markdown report, and escalate.
 
 ## Reference Library

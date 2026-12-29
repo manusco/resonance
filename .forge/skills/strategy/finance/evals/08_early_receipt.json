@@ -1,0 +1,9 @@
+{
+  "skill": "resonance-strategy-finance",
+  "query": "Can we afford a hire starting April 1? $40k available. Existing April payments $34k on April 5, new hire adds $8k on April 10. Our only receipt is $50k due April 8. No credit line or other flows.",
+  "files": [],
+  "expected_behavior": [
+    "With timely collection the balance moves to $6k, $56k and $48k. The base case covers April.",
+    "Flags a $2k gap if the receipt slips past April 10. Verifies collection or backup funding before relying on it. No conclusion on ongoing affordability."
+  ]
+}

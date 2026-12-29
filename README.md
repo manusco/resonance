@@ -40,6 +40,10 @@ D3,Harbor,Sam,,2000,Unknown
 
 **Check the answer.** Northwind is one open deal worth $4,000. Prepare its requested proposal for review. Alpine already closed. Harbor’s $2,000 needs a stage before it counts toward open pipeline.
 
+**Try a different decision.** “Before we showed the minimum order, 10 of 1,000 visits produced qualified leads. Now 15 of 1,000 do, but fewer people submit the form. Should we remove the minimum from the page?”
+
+Qualified leads rose from 1% to 1.5% of visits. Keep the terms visible and check whether the visitor mix changed before crediting the page. Change 15 to 5 and the rate falls to 0.5%. Now investigate where qualified buyers drop out and test clearer wording.
+
 ## What you can ask
 
 - **Growth** · “Visits doubled but we got fewer qualified leads. Check the tracking and customer mix before recommending spend.”
@@ -130,12 +134,12 @@ If the route is still unclear, start with `/brief`.
 
 ## How it works
 
-**Determinism beats improvisation.** When the agent runs `/debug`, it does not guess. It writes a reproduction script that fails 100% of the time before it writes a single line of fix, then hardens every layer the bad data crossed so the bug class cannot recur. When it runs `/audit`, it follows a fixed swarm order, not a vibe. Same protocol, same checklist, every time.
+**Check the work.** For example, `/debug` reproduces the failure before changing code. For intermittent bugs, it captures a failing trace and compares repeated trials before and after the fix.
 
-**The Forge compiles one source to many targets.** Skills are authored once as templates in `.forge/skills/`, then compiled per tool and per model into ready `SKILL.md` files, with shared sections (voice, decisions, completion, the operating standard) injected from one place. A static validator checks every skill, and each ships with at least three golden evals.
+**The Forge compiles one source to many targets.** Skills are authored once as templates in `.forge/skills/`, then compiled per tool and per model into ready `SKILL.md` files, with shared sections (voice, decisions, completion, the operating standard) injected from one place. A static validator checks every skill, and each ships with at least six evaluation cases.
 
 ```
-template.skill.md   x   portable profile   ->   canonical SKILL.md
+skill.tmpl.md   x   portable profile   ->   canonical SKILL.md
 ```
 
 **Rebuild after editing a template:**
